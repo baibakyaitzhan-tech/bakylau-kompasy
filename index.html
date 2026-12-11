@@ -1009,7 +1009,7 @@ async function localBoot(){
 
 /* ---------- Google Sheets ортақ базасы (GitHub нұсқасы) ---------- */
 /* Apps Script веб-қолданбасының /exec сілтемесі. Бос болса, сайт тек осы браузерде сақтайды. */
-const API_URL='';
+const API_URL='https://script.google.com/macros/s/AKfycbwA9-f2iMUNsEJ7ASjudyfl8Y4XQT_qMkmiOUtqTILguxL5aSp6KSJWrRYBhGeDHIza/exec';
 const AUTH={};
 const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
 function lsGet(){try{return JSON.parse(localStorage.getItem('bk_remote')||'{}')}catch(e){return {}}}
