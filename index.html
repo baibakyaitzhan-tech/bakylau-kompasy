@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бақылау компасы</title>
+<meta name="claude:search" content="Ұстаздарға арналған сабақты бақылау әдістемелік алаңы: компас моделі, бақылау парақтары, Word құжаттар, чек-парақ есептегіші, ЖИ-айна тексеруі және орынбасармен құпия хат алмасу. Lesson observation toolkit for teachers with downloadable templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: ivory "киіз" page, sky-blue + gold Kazakh palette, ram-horn ornament bands frame each section; compass as the brand motif. */
+:root{
+  --paper:#FBF8F1;      /* ivory felt */
+  --card:#FFFFFF;
+  --ink:#1D3340;        /* deep teal ink */
+  --muted:#5E717C;
+  --sky:#0D8BAE;        /* Kazakh sky */
+  --sky-soft:#E3F3F7;
+  --gold:#C3922E;       /* алтын */
+  --gold-soft:#F7EDD6;
+  --rose:#B5533C;       /* қызыл-қоңыр accent for alerts */
+  --line:#E7DDC8;
+  --ok:#2E8B57;
+  --display:"Lora", "PT Serif", Georgia, serif;
+  --body:"Noto Sans", "Segoe UI", Arial, sans-serif;
+  --r:16px;
+  --shadow:0 10px 30px -14px rgba(29,51,64,.28);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:radial-gradient(circle at 12% 8%, rgba(13,139,174,.07), transparent 40%),radial-gradient(circle at 90% 30%, rgba(195,146,46,.08), transparent 38%);}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:72ch}
+a{color:var(--sky)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.emo{display:inline-block;filter:drop-shadow(0 5px 6px rgba(13,139,174,.35)) drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 2px rgba(195,146,46,.35));}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ornament band */
+.band{height:22px;background-repeat:repeat-x;background-size:44px 22px;animation:bandmove 30s linear infinite;opacity:.9}
+@keyframes bandmove{to{background-position:440px 0}}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(251,248,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{width:40px;height:40px}
+.brand b{font-family:var(--display);font-size:1.25rem}
+.brand small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.spacer{flex:1}
+.who{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:.85rem;cursor:pointer}
+.who .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--gold));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.top-in .btn{white-space:nowrap}
+.nav-auth{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:6px}
+.nav-auth .btn{justify-content:center;width:100%}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer}
+.badge{background:var(--rose);color:#fff;border-radius:999px;font-size:.7rem;padding:0 7px;font-weight:700;margin-left:4px}
+
+/* layout */
+.shell{display:grid;grid-template-columns:262px 1fr;gap:26px;max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+nav.side{position:sticky;top:86px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);max-height:calc(100vh - 110px);overflow:auto}
+nav.side a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.93rem;transition:background .2s, transform .2s}
+nav.side a:hover{background:var(--sky-soft);transform:translateX(3px)}
+nav.side a.on{background:linear-gradient(90deg,var(--gold-soft),transparent);box-shadow:inset 3px 0 0 var(--gold);font-weight:600}
+nav.side .grp{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:12px 10px 4px}
+nav.side .emo{font-size:1.15rem;width:24px;text-align:center}
+main{min-width:0}
+.view{animation:rise .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);position:relative}
+.card + .card{margin-top:18px}
+.orn-corner::before,.orn-corner::after{content:"";position:absolute;width:46px;height:46px;background-size:contain;background-repeat:no-repeat;opacity:.55;pointer-events:none}
+.orn-corner::before{top:8px;left:8px}
+.orn-corner::after{bottom:8px;right:8px;transform:rotate(180deg)}
+.sec-head{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.sec-head .big{font-size:2.6rem;animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-6px) rotate(-3deg)}}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .25s, box-shadow .25s}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tile h3{font-size:1.05rem;margin-bottom:.3em}
+.tile p{font-size:.92rem;color:var(--muted);margin:0}
+a.tile{text-decoration:none;color:inherit;display:block}
+.tile .emo{font-size:1.8rem;margin-bottom:6px}
+ul.clean{margin:0;padding-left:1.2em}
+ul.clean li{margin:.25em 0}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--sky-soft);color:var(--sky);font-weight:700;display:grid;place-items:center;border:1.5px solid var(--sky)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--sky-soft);font-weight:600}
+tr:last-child td{border-bottom:none}
+.quote{border-left:4px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 12px 12px 0;font-family:var(--display);font-style:italic;font-size:1.08rem}
+.note{background:var(--sky-soft);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;background:var(--sky-soft);color:var(--sky);font-weight:600;margin:2px}
+.pill.gold{background:var(--gold-soft);color:#8a6418}
+.pill.rose{background:#F6E1DB;color:var(--rose)}
+.pill.ok{background:#DFF1E6;color:var(--ok)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:24px;align-items:center;padding:30px;overflow:hidden}
+.hero .lead{font-size:1.1rem;color:var(--muted)}
+.compass-wrap{position:relative;aspect-ratio:1;max-width:360px;margin:0 auto;width:100%}
+.compass-wrap svg{width:100%;height:100%}
+.spin{transform-origin:200px 200px;animation:spin 60s linear infinite}
+.spin-r{transform-origin:200px 200px;animation:spin 90s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.needle{transform-origin:200px 200px;animation:needle 6s ease-in-out infinite}
+@keyframes needle{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}}
+.author{display:flex;gap:16px;align-items:center;margin-top:18px;padding:14px;border-radius:14px;background:linear-gradient(120deg,var(--gold-soft),#fff 70%);border:1px solid var(--line)}
+.author .ph{width:64px;height:64px;border-radius:50%;flex:none;background:conic-gradient(var(--sky),var(--gold),var(--sky));display:grid;place-items:center;color:#fff;font-family:var(--display);font-size:1.5rem;font-weight:700;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold)}
+.author b{font-family:var(--display);font-size:1.1rem}
+.author span{display:block;font-size:.88rem;color:var(--muted)}
+
+/* compass interactive */
+.dir-btn{cursor:pointer}
+.dir-btn circle{transition:r .25s, fill .25s}
+.dir-btn:hover circle,.dir-btn.on circle{fill:var(--gold)}
+.dir-panel{min-height:150px}
+
+/* docs block */
+.docs{margin-top:22px}
+.docs-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.doc-list{display:grid;gap:10px}
+.doc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s, transform .2s}
+.doc:hover{border-color:var(--sky);transform:translateX(3px)}
+.doc .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:1.3rem;flex:none;background:var(--sky-soft)}
+.doc .ic.link{background:var(--gold-soft)}
+.doc .meta{flex:1;min-width:0}
+.doc .meta b{display:block;font-weight:600;overflow-wrap:anywhere}
+.doc .meta small{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--sky);background:var(--sky);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:.9rem;text-decoration:none;transition:transform .15s, box-shadow .2s, background .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(13,139,174,.6)}
+.btn.ghost{background:#fff;color:var(--sky)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn.danger{background:#fff;color:var(--rose);border-color:#E4B8AC}
+.btn.sm{padding:5px 10px;font-size:.82rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+[hidden]{display:none!important}
+.admin-only{display:none}
+body.is-owner .admin-only{display:revert}
+body.is-owner .teacher-only{display:none}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:.85rem;font-weight:600}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;width:100%}
+.field textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff;cursor:pointer;font-size:.85rem;transition:all .2s}
+.chip.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+
+/* checklist tool */
+.mark{border:1px solid var(--line);border-radius:8px;min-width:46px;padding:4px 6px;background:#fff;cursor:pointer;font-weight:700}
+.mark.B{background:#DFF1E6;color:var(--ok);border-color:#BCDDC8}
+.mark.BE{background:#F6E1DB;color:var(--rose);border-color:#E4B8AC}
+.mark.MJ{background:var(--gold-soft);color:#8a6418}
+.mark.Q{background:#ECEFF1;color:var(--muted)}
+.meter{height:10px;background:var(--sky-soft);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--gold));width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.hl{background:#FBE3A4;border-radius:4px;padding:0 2px}
+
+/* chat */
+.chat{display:flex;flex-direction:column;height:520px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.chat-head{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--sky-soft),#fff)}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:repeating-linear-gradient(45deg,#fff,#fff 18px,#FDFBF6 18px,#FDFBF6 36px)}
+.msg{max-width:78%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.5}}
+.msg.me{align-self:flex-end;background:var(--sky);color:#fff;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:var(--gold-soft);border-bottom-left-radius:4px}
+.msg small{display:block;font-size:.7rem;opacity:.75;margin-top:4px}
+.composer{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.composer textarea{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:none;height:46px}
+.lock{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--ok);font-weight:600}
+.threads{display:grid;gap:6px;max-height:520px;overflow:auto;align-content:start}
+.thr{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;width:100%}
+.thr.on{border-color:var(--sky);box-shadow:inset 3px 0 0 var(--sky)}
+.thr .av{width:34px;height:34px;border-radius:50%;background:var(--sky-soft);display:grid;place-items:center;font-weight:700;color:var(--sky);flex:none}
+
+/* admin */
+.stat{padding:16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-size:2rem;font-variant-numeric:tabular-nums;color:var(--sky)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.feed{display:grid;gap:8px;max-height:360px;overflow:auto}
+.feed div{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(--paper)}
+
+/* modal + toast */
+.modal-bg{position:fixed;inset:0;background:rgba(29,51,64,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:20px;max-width:540px;width:100%;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);animation:pop .3s ease;max-height:92vh;overflow:auto;position:relative}
+.modal .band{margin:-26px -26px 18px;border-radius:20px 20px 0 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:70;transition:transform .35s cubic-bezier(.2,.7,.2,1);font-size:.92rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.offline{display:none;background:var(--gold-soft);border:1px solid var(--line);padding:10px 14px;border-radius:12px;margin-bottom:16px;font-size:.9rem}
+.empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.9rem;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+
+
+/* login gate */
+.gate{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto;
+ background:radial-gradient(circle at 20% 15%,rgba(13,139,174,.18),transparent 45%),radial-gradient(circle at 85% 80%,rgba(195,146,46,.22),transparent 45%),var(--paper)}
+.gate.show{display:flex}
+body.gated{overflow:hidden}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:520px;width:100%;padding:26px;box-shadow:0 40px 80px -30px rgba(29,51,64,.45);animation:pop .45s cubic-bezier(.2,.7,.2,1);margin:auto}
+.gate-card>.band{margin:-26px -26px 20px;border-radius:24px 24px 0 0}
+.gate-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.gate-compass{width:96px;height:96px;flex:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:16px}
+.tab{border:0;background:transparent;border-radius:10px;padding:9px;cursor:pointer;font-weight:600;font-size:.9rem;transition:background .2s, box-shadow .2s}
+.tab.on{background:#fff;box-shadow:0 4px 12px -6px rgba(29,51,64,.35);color:var(--sky)}
+details summary{cursor:pointer;font-size:.88rem;font-weight:600;margin:4px 0}
+.gate-err{color:var(--rose);font-weight:600;font-size:.9rem;min-height:1.2em;margin:10px 0 0}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  nav.side{position:fixed;top:64px;left:12px;right:12px;z-index:40;display:none;max-height:75vh}
+  nav.side.open{display:block}
+  .menu-btn{display:inline-block}
+  .hero{grid-template-columns:1fr}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .who .nm{display:none}
+  .top-in .btn.sm{padding:5px 8px;font-size:.78rem}
+  .brand small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="horn" viewBox="0 0 44 22">
+      <path d="M22 21 V12 M22 12 C18 3 8 2 7 9 C6.4 13 11 14.5 12.5 11.5 C13.5 9.5 11.5 8 10.3 9.2 M22 12 C26 3 36 2 37 9 C37.6 13 33 14.5 31.5 11.5 C30.5 9.5 32.5 8 33.7 9.2" fill="none" stroke="#C3922E" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="22" cy="18" r="1.4" fill="#0D8BAE"/><path d="M0 21 H44" stroke="#0D8BAE" stroke-width="1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="band" id="topband"></div>
+  <div class="top-in">
+    <button class="menu-btn" id="menuBtn" aria-label="Мәзір">☰</button>
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#C3922E" stroke-width="2"/><path d="M20 5 L24 20 L20 35 L16 20Z" fill="#0D8BAE"/><path d="M20 5 L24 20 L16 20Z" fill="#C3922E"/><circle cx="20" cy="20" r="2.4" fill="#fff" stroke="#1D3340"/></svg>
+      <span><b>Бақылау компасы</b><small>ұстаздарға арналған әдістемелік алаң</small></span>
+    </a>
+    <div class="spacer"></div>
+    <button class="who" id="whoBtn" type="button" title="Профиль"><span class="av" id="whoAv">?</span><span class="nm" id="whoName">Кірмеген</span><span id="whoBadge"></span></button>
+    <button class="btn sm gold" id="inBtn" type="button">🔑 Кіру</button>
+    <button class="btn sm danger" id="outBtn" type="button" hidden>🚪 Шығу</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Бөлімдер"></nav>
+  <main>
+    <div class="offline" id="offline">Сайт қазір оқу режимінде. Тіркелу, құпия хат алмасу және құжат жүктеу сайтты claude.ai-да өз аккаунтыңызбен ашқанда жұмыс істейді.</div>
+    <div id="view"></div>
+  </main>
+</div>
+<footer>© 2026 · «Бақылау компасы» · Байбақы Айтжан Қайриденқызы · Астана қ., Мұқағали Мақатаев атындағы №74 мектеп-гимназия</footer>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="gate" id="gate"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{if(!t)return '—';const d=new Date(t);return d.toLocaleDateString('kk-KZ',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})};
+const initials=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)}
+const hornURL=(()=>{const s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 22"><path d="M22 21 V12 M22 12 C18 3 8 2 7 9 C6.4 13 11 14.5 12.5 11.5 C13.5 9.5 11.5 8 10.3 9.2 M22 12 C26 3 36 2 37 9 C37.6 13 33 14.5 31.5 11.5 C30.5 9.5 32.5 8 33.7 9.2" fill="none" stroke="#C3922E" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="18" r="1.4" fill="#0D8BAE"/><path d="M0 21 H44" stroke="#0D8BAE" stroke-width="1"/></svg>';return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'})();
+const cornerURL=(()=>{const s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46"><path d="M3 43 V14 C3 7 7 3 14 3 H43" fill="none" stroke="#C3922E" stroke-width="1.6"/><path d="M10 36 C10 22 22 10 36 10 M10 22 C6 14 14 8 18 13 C20 16 16 18 15 16" fill="none" stroke="#0D8BAE" stroke-width="1.5" stroke-linecap="round"/></svg>';return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'})();
+document.documentElement.style.setProperty('--horn',hornURL);
+const st=document.createElement('style');st.textContent='.band{background-image:'+hornURL+'}.orn-corner::before,.orn-corner::after{background-image:'+cornerURL+'}';document.head.appendChild(st);
+
+function modal(html){$('#modal').innerHTML='<div class="band"></div>'+html;$('#modalBg').classList.add('show')}
+function closeModal(){$('#modalBg').classList.remove('show')}
+function confirmBox(text){return new Promise(r=>{modal(`<h3>Растау</h3><p>${esc(text)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="cNo">Болдырмау</button><button class="btn danger" id="cYes">Иә, өшіру</button></div>`);$('#cNo').onclick=()=>{closeModal();r(false)};$('#cYes').onclick=()=>{closeModal();r(true)}})}
+
+/* ---------- state ---------- */
+const S={db:null,user:null,assets:null,dl:null,uid:null,owner:false,profile:null,act:null,items:{},profiles:{},acts:{},threads:{},myThread:null,myMsgs:[],adminMsgs:[],cur:null,unsubMsgs:null,actQ:Promise.resolve()};
+const OWNER_NAME='Байбақы Айтжан Қайриденқызы';
+const DIFFS=['Фокус таңдау','Дерек жазу','Факт пен пікірді ажырату','Кері байланыс беру','Уақыт тапшылығы','ЖИ қолдану','Саралау','Бағалау','Оқушы белсенділігі','Инклюзия'];
+
+/* ---------- sections ---------- */
+const SECTIONS=[
+ {id:'home',t:'Басты бет',e:'🏠',g:'Бастау'},
+ {id:'idea',t:'Идея мәні',e:'💡',g:'Бастау',docs:true},
+ {id:'model',t:'Компас моделі',e:'🧭',g:'Бастау'},
+ {id:'focus',t:'1. Фокус',e:'🎯',g:'Компас бағыттары',docs:true},
+ {id:'data',t:'2. Дерек',e:'📋',g:'Компас бағыттары',docs:true},
+ {id:'analysis',t:'3. Талдау',e:'🔍',g:'Компас бағыттары',docs:true},
+ {id:'action',t:'4. Әрекет',e:'🤝',g:'Компас бағыттары',docs:true},
+ {id:'growth',t:'Кәсіби даму',e:'🌱',g:'Компас бағыттары',docs:true},
+ {id:'self-obs',t:'Өз сабағын бақылау',e:'🪞',g:'Бақылау түрлері',docs:true},
+ {id:'peer-obs',t:'Өзара сабаққа қатысу',e:'👥',g:'Бақылау түрлері',docs:true},
+ {id:'ai',t:'ЖИ-айна',e:'🤖',g:'Бақылау түрлері',docs:true},
+ {id:'ask',t:'Құпия сұрақ-жауап',e:'🔐',g:'Байланыс'},
+ {id:'admin',t:'Орынбасар панелі',e:'👑',g:'Байланыс',owner:true},
+];
+const secById=id=>SECTIONS.find(s=>s.id===id);
+
+function renderNav(){
+  let h='',g='';
+  for(const s of SECTIONS){
+    if(s.owner&&!S.owner)continue;
+    if(s.g!==g){g=s.g;h+=`<div class="grp">${esc(g)}</div>`}
+    let badge='';
+    if(s.id==='ask'&&!S.owner&&unreadMine())badge='<span class="badge">жаңа</span>';
+    if(s.id==='admin'&&S.owner){const u=unreadAdmin();if(u)badge=`<span class="badge">${u}</span>`}
+    h+=`<a href="#${s.id}" data-id="${s.id}"><span class="emo">${s.e}</span><span>${esc(s.t)}</span>${badge}</a>`;
+  }
+  const inn=S.owner||(S.profile&&(booted.t));
+  h+=`<div class="nav-auth">${inn?`<div style="font-size:.8rem;color:var(--muted);text-align:center">${S.owner?'👑 Орынбасар ретінде кірдіңіз':'👩‍🏫 '+esc(S.profile.name)}</div><button class="btn sm danger" data-auth="out">🚪 Шығу</button>`:`<button class="btn sm gold" data-auth="in">🔑 Кіру</button>`}</div>`;
+  $('#side').innerHTML=h;markNav();
+  $('#side').querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>b.dataset.auth==='out'?askLogout():openLogin());
+}
+function markNav(){const id=curId();document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id===id))}
+const curId=()=>{const h=location.hash.slice(1);return secById(h)&&(!secById(h).owner||S.owner)?h:'home'};
+
+/* ---------- static content ---------- */
+const head=(s,eyebrow,lead)=>`<div class="sec-head"><span class="big emo">${s.e}</span><div><div class="eyebrow">${eyebrow}</div><h2>${esc(s.t)}</h2>${lead?`<p style="margin:0;color:var(--muted)">${lead}</p>`:''}</div></div>`;
+const docsBlock=id=>`<section class="docs card orn-corner" id="docs-${id}"><div class="docs-head"><span class="emo" style="font-size:1.5rem">📂</span><h3 style="margin:0">Құжаттар мен сілтемелер</h3><span class="spacer" style="flex:1"></span>
+<span class="admin-only"><button class="btn sm" data-act="upload" data-sec="${id}">⬆️ Word құжат жүктеу</button> <button class="btn sm gold" data-act="addlink" data-sec="${id}">🔗 Сілтеме қосу</button></span></div>
+<div class="doc-list" id="list-${id}"><div class="empty">Құжаттар жүктелуде…</div></div></section>`;
+
+const CONTENT={
+home:()=>`
+<section class="card hero orn-corner">
+  <div>
+    <div class="eyebrow">Педагогикалық идея · Білім беру жүйесіндегі менеджмент</div>
+    <h1>Бақылау компасы</h1>
+    <p class="lead">Сабақты дәлелге негізделген бақылау арқылы мұғалімдердің кәсіби дамуын басқару моделі.</p>
+    <div class="quote">«Әсерден — дәлелге, дәлелден — әрекетке»</div>
+    <div class="author"><div class="ph">БА</div><div><div class="eyebrow">Автор</div><b>Байбақы Айтжан Қайриденқызы</b><span>Директордың бейінді оқыту жөніндегі орынбасары · педагогикалық өтілі 26 жыл</span><span>Астана қаласы, Мұқағали Мақатаев атындағы №74 мектеп-гимназия</span></div></div>
+  </div>
+  <div class="compass-wrap" aria-hidden="true">${compassSVG(false)}</div>
+</section>
+<section class="card">
+  <h3>Сайт не үшін керек?</h3>
+  <p>Мектепте сабаққа жиі қатысамыз, бірақ «сабақ жақсы өтті» деген пікірден кейін мұғалім келесі сабақта нені өзгерту керегін біле бермейді. Бұл алаңда бақылаудың төрт бағыты бойынша нұсқаулықтар, дайын парақтар мен құралдар жинақталған. Сонымен қатар әр ұстаз орынбасарға тек екеуі ғана көретін құпия сұрақ жолдай алады.</p>
+  <div class="grid g4" style="margin-top:14px">
+    ${['focus','data','analysis','action'].map(id=>{const s=secById(id);return `<a class="tile" href="#${id}"><div class="emo">${s.e}</div><h3>${esc(s.t)}</h3><p>${{focus:'Нені бақылаймыз?',data:'Нені тіркейміз?',analysis:'Деректі қалай түсінеміз?',action:'Келесі сабақта не өзгереді?'}[id]}</p></a>`}).join('')}
+  </div>
+</section>
+<section class="card">
+  <h3>Бөлімдер</h3>
+  <div class="grid g3">
+    ${['idea','model','growth','self-obs','peer-obs','ai','ask'].map(id=>{const s=secById(id);return `<a class="tile" href="#${id}"><div class="emo">${s.e}</div><h3>${esc(s.t)}</h3><p>${{idea:'Мәселе, мақсат, болжам және жаңашылдық',model:'Төрт бағыт пен 2–3 апталық цикл',growth:'Жеке кәсіби даму картасы',['self-obs']:'Өз сабағыңызды талдау парағы','peer-obs':'Чек-парақ пен үлес есептегіш',ai:'Жазбаны қауіпсіз тексеру',ask:'Орынбасарға жеке сұрақ'}[id]}</p></a>`}).join('')}
+  </div>
+</section>`,
+
+idea:s=>`${head(s,'Бастау','Нақты мәселе → авторлық идея → іске асыру тетігі → нәтиже')}
+<section class="card orn-corner">
+ <h3>Педагогикалық мәселе</h3>
+ <p>Мектепте сабаққа қатысу жүйелі өткізілгенімен, бақылау жазбалары нақты дерекке сүйенбейді, сондықтан кері байланыс мұғалімнің тәжірибесін және оқушы оқуын өзгертетін әрекетке ұласпайды.</p>
+ <div class="grid g3">
+  <div class="tile"><div class="emo">🌫️</div><h3>Фокус жоқ</h3><p>Бір сабақта барлығын бағалауға тырысамыз.</p></div>
+  <div class="tile"><div class="emo">🔀</div><h3>Факт пен пікір араласады</h3><p>Көрген әрекет пен оның түсіндірмесі бір сөйлемде.</p></div>
+  <div class="tile"><div class="emo">🔄</div><h3>Цикл үзіледі</h3><p>Келісілген өзгерістің нәтижесі қайта тексерілмейді.</p></div>
+ </div>
+</section>
+<section class="card">
+ <h3>Жетекші идея</h3>
+ <p>Сабақты бақылау — бағалау актісі емес, мұғалім мен бақылаушы бірге жүретін бағытталған зерттеу циклі. Әр бақылау төрт сұраққа жауап береді: нені бақылаймыз, нені тіркейміз, деректі қалай түсінеміз, келесі сабақта не өзгереді. Компастың тілі әрқашан бір нүктеге — оқушының оқуына бағытталады.</p>
+ <div class="grid g2">
+  <div class="note"><b>🎯 Мақсат.</b> 2026–2027 оқу жылында модельді пилоттық топқа енгізіп, мұғалімдердің дәлелге негізделген бақылау дағдысын жетілдіру және өзгерісті рубрика, бақылаушылар келісімі мен әрекет жоспарларының орындалуы арқылы өлшеу.</div>
+  <div class="note"><b>🧪 Болжам.</b> Егер бақылау «фокус — дерек — талдау — әрекет» циклімен, калибрлеумен және ЖИ-ді қауіпсіз қолданумен ұйымдастырылса, онда жазбалардағы дерек үлесі мен келісім деңгейі артады, себебі ортақ анықтамалар бір деректі бірдей түсінуге үйретеді.</div>
+ </div>
+</section>
+<section class="card">
+ <h3>Авторлық элементтер</h3>
+ <ul class="clean">
+  <li><b>Б / БЕ / МЖ / Қ</b> белгілеу жүйесі: «байқалды», «байқалмады», «мүмкіндік болмады», «қамтылмады».</li>
+  <li><b>Факт — интерпретация — сұрақ</b> парағы.</li>
+  <li><b>Калибрлеу кездесуі</b>: бір эпизодты жеке белгілеп, келісім пайызын есептеу.</li>
+  <li><b>ЖИ-айна</b>: ЖИ тек анонимделген жазбаны тексереді, шешімді адам қабылдайды.</li>
+  <li><b>Бақылау жазбасының сапа рубрикасы</b> (0–10 балл).</li>
+ </ul>
+</section>`,
+
+model:s=>`${head(s,'Бастау','Бағытты басыңыз: әр бағыттың мазмұны мен құралы ашылады')}
+<section class="card orn-corner">
+ <div class="grid g2" style="align-items:center">
+  <div class="compass-wrap">${compassSVG(true)}</div>
+  <div class="dir-panel" id="dirPanel"></div>
+ </div>
+</section>
+<section class="card">
+ <h3>Негізгі қағидалар</h3>
+ <div class="chips">${['Бір сабақ — бір фокус','Факт бөлек, болжам бөлек','Тұлғаға емес, әрекетке','Алдымен мұғалімнің өз байқауы','Бір цикл — бір өзгеріс','Көрсеткіш анықтамасы өзгермейді','Оқушылар О1, О2 кодымен','ЖИ — көмекші, шешім адамда'].map(x=>`<span class="pill">${x}</span>`).join('')}</div>
+</section>
+<section class="card">
+ <h3>Компас циклі (2–3 апта)</h3>
+ <ol class="steps">
+  <li><div><b>Алдын ала келісу (10–15 мин).</b> Мұғалім мен бақылаушы фокус, 2–3 көрсеткіш және бақылау кезеңін келіседі.</div></li>
+  <li><div><b>Бақылау.</b> Тек келісілген 10–15 минуттық кезеңде дерек жиналады.</div></li>
+  <li><div><b>Рефлексия.</b> Мұғалім рефлексия парағын бақылаушыдан бұрын толтырады.</div></li>
+  <li><div><b>Кері байланыс (15–20 мин).</b> Бес бөлікті сұхбат, бір әрекетке келісу.</div></li>
+  <li><div><b>Сынау және қайта бақылау.</b> Сол көрсеткішпен салыстыру, кәсіби даму картасына жазу.</div></li>
+ </ol>
+</section>`,
+
+focus:s=>`${head(s,'Компас бағыты · Солтүстік','Нені бақылаймыз?')}
+<section class="card orn-corner">
+ <p>Фокус — сабақтың белгілі бір уақытында арнайы бақыланатын нақты әрекет. «Оқу сапасы», «оқушы белсенділігі» тым кең: оларды сабақта анық көрінетін әрекетке айналдырамыз.</p>
+ <div class="grid g3">
+  <div class="tile"><div class="emo">❓</div><h3>Қандай қиындық?</h3><p>Оқушы оқуында нақты не байқалды, оны қандай дерек растайды?</p></div>
+  <div class="tile"><div class="emo">🔧</div><h3>Нені өзгерте аламыз?</h3><p>Мұғалім жақын уақытта қандай әрекетті өзгерте алады?</p></div>
+  <div class="tile"><div class="emo">👁️</div><h3>Нені тіркей аламыз?</h3><p>Бақылаушы осы сабақта қандай деректі сенімді тіркей алады?</p></div>
+ </div>
+</section>
+<section class="card"><h3>Кең бағыттан нақты фокусқа</h3><div class="tbl"><table>
+ <tr><th>Кең бағыт</th><th>Нақты фокус</th><th>Көрсеткіш</th></tr>
+ <tr><td>Оқушы белсенділігі</td><td>Жұпта мазмұнды пікір айту</td><td>Кемінде бір пікір айтқан оқушы саны</td></tr>
+ <tr><td>Сұрақ қою</td><td>Жауапты негіздеуге жетелейтін сұрақтар</td><td>Негіздеуді талап ететін сұрақ және дәлелді жауап саны</td></tr>
+ <tr><td>Кері байланыс</td><td>Ұсыныстан кейін жұмысты түзету</td><td>Ұсыныс алып, түзету енгізген оқушы саны</td></tr>
+ <tr><td>Саралау</td><td>Тірек үлгіні қолдану</td><td>Тіректі қолданып, қадамды орындаған оқушы саны</td></tr>
+</table></div></section>
+<section class="card"><h3>Картаны толтыру алгоритмі</h3><ol class="steps">
+ <li><div><b>Мәселені дерекпен атау:</b> «Балалар сөйлемейді» емес, «24 оқушының 7-еуі жауап берді».</div></li>
+ <li><div><b>Бір әрекетті таңдау:</b> пікір айту, сұрақ қою, негіздеу, түзету немесе тірек.</div></li>
+ <li><div><b>Көрсеткіштің мағынасын келісу:</b> «дәлелді жауап» = себеп, мысал не дерек қосылған жауап.</div></li>
+ <li><div><b>Шекараны белгілеу:</b> «сабақ бойы» емес, «12–22 минут аралығындағы жұптық жұмыс».</div></li>
+ <li><div><b>Құралды сәйкестендіру:</b> санау үшін чек-парақ, мазмұн үшін қысқа жазба.</div></li>
+</ol></section>`,
+
+data:s=>`${head(s,'Компас бағыты · Шығыс','Нені тіркейміз?')}
+<section class="card orn-corner">
+ <h3>Белгілеу жүйесі</h3>
+ <div class="grid g4">
+  <div class="tile"><span class="mark B">Б</span><h3 style="margin-top:8px">Байқалды</h3><p>Көрсеткіш бойынша кемінде бір әрекет тіркелді.</p></div>
+  <div class="tile"><span class="mark BE">БЕ</span><h3 style="margin-top:8px">Байқалмады</h3><p>Белгіленген кезеңде әрекет тіркелмеді.</p></div>
+  <div class="tile"><span class="mark MJ">МЖ</span><h3 style="margin-top:8px">Мүмкіндік жоқ</h3><p>Әрекетті көрсетуге мүмкіндік берілмеді.</p></div>
+  <div class="tile"><span class="mark Q">Қ</span><h3 style="margin-top:8px">Қамтылмады</h3><p>Бақылаушы бұл әрекетті естімеді не көрмеді.</p></div>
+ </div>
+ <p class="note" style="margin-top:14px;max-width:none"><b>Үлес = Б ÷ (Б + БЕ) × 100%.</b> МЖ мен Қ бөлгішке кірмейді. Нәтижемен бірге нақты санды да жазыңыз: «6 оқушының 4-еуі».</p>
+</section>
+<section class="card"><h3>Фактіні анықтау белгілері</h3><ul class="clean">
+ <li>Фактіде нақты әрекет немесе тексерілетін нәтиже бар.</li>
+ <li>Уақыт, қатысушылар немесе тапсырма жағдайы көрсетілген.</li>
+ <li>Мұғалім не оқушының ниеті дәлелсіз болжанбайды.</li>
+ <li>Жазбаны басқа бақылаушы оқыса, нені сипаттайтынын түсінеді.</li>
+</ul></section>
+<section class="card"><h3>Жиі кездесетін қате жазбалар</h3><div class="tbl"><table>
+ <tr><th>Қате жазба</th><th>Түзету жолы</th></tr>
+ <tr><td>Сабақ қызықты өтті</td><td>Қызығушылықты білдірген нақты әрекетті, жауапты не сұрақты тіркеңіз.</td></tr>
+ <tr><td>Оқушылар ештеңе түсінбеді</td><td>Қай тапсырмада, қанша оқушы, қандай қиындыққа кездескенін көрсетіңіз.</td></tr>
+ <tr><td>Мұғалім әдісті дұрыс қолданбады</td><td>Қандай әрекет орындалғанын және оқушының реакциясын сипаттаңыз.</td></tr>
+</table></div></section>`,
+
+analysis:s=>`${head(s,'Компас бағыты · Оңтүстік','Деректі қалай түсінеміз?')}
+<section class="card orn-corner"><h3>Факт · Интерпретация · Сұрақ</h3><div class="tbl"><table>
+ <tr><th>Бөлік</th><th>Мазмұны</th><th>Мысал</th></tr>
+ <tr><td><span class="pill ok">Факт</span></td><td>Көрінген не тіркелген әрекет: уақыт, сан, жауап.</td><td>10 минутта 20 оқушының 8-і пікір айтты.</td></tr>
+ <tr><td><span class="pill gold">Интерпретация</span></td><td>Ықтимал мағына, дәлелденген себеп емес.</td><td>Жауап дайындауға уақыт аз болған болуы мүмкін.</td></tr>
+ <tr><td><span class="pill">Сұрақ</span></td><td>Болжамды тексеретін бейтарап нақтылау.</td><td>Пікір айтпаған оқушылардың дайындалуын қалай байқадыңыз?</td></tr>
+</table></div></section>
+<section class="card"><h3>Рефлексияның алты сұрағы</h3><div class="grid g3">
+ ${[['✅','Не сәтті болды?','Нақты кезең, оқушы әрекеті, дәлел'],['⚠️','Қандай қиындық?','Көрінісі және қамтылған оқушылар'],['📊','Қандай дерек маңызды?','Сан, жауап, уақыт не жұмыс үлгісі'],['🧩','Қандай түсіндірме бар?','Бірнеше себеп және белгісіз тұс'],['🔁','Нені өзгертемін?','Бір нақты әрекет'],['📏','Қалай тексеремін?','Көрсеткіш, құрал, мерзім']].map(x=>`<div class="tile"><div class="emo">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}
+</div></section>
+<section class="card"><div class="quote">«Уақыт жетпеді деп алаңдадым» — сезім. «Қорытындыға 3 минут қалды, 22 оқушының 9-ы аяқтады» — дерек.</div></section>`,
+
+action:s=>`${head(s,'Компас бағыты · Батыс','Келесі сабақта не өзгереді?')}
+<section class="card orn-corner"><h3>Кәсіби әңгіменің бес бөлігі</h3><ol class="steps">
+ <li><div><b>Мұғалім рефлексиясы.</b> Мұғалім өз байқауын бірінші айтады.</div></li>
+ <li><div><b>Нақты дәлел.</b> Бақылаушы келісілген фокус бойынша деректі ұсынады.</div></li>
+ <li><div><b>Күшті тұс.</b> Пайдалы тәсіл нақты мысалмен аталады.</div></li>
+ <li><div><b>Нақтылау сұрағы.</b> Деректің себебі бірлесіп қарастырылады.</div></li>
+ <li><div><b>Келесі қадам.</b> Бір әрекет, қолдау және тексеру мерзімі келісіледі.</div></li>
+</ol></section>
+<section class="card"><h3>Қолдаушы тіл</h3><div class="tbl"><table>
+ <tr><th>Жалпылама не айыптаушы</th><th>Дәлелге негізделген нұсқа</th></tr>
+ <tr><td>Балаларды қызықтыра алмадыңыз</td><td>Осы кезеңде бес оқушының жауабы тіркелді. Басқаларының қатысуын қалай кеңейтуге болады?</td></tr>
+ <tr><td>Бағалауыңыз әлсіз</td><td>Үш жұмысқа жалпы мақтау айтылды. Келесі қадамды нақтылайтын қандай ұсыныс беруге болады?</td></tr>
+ <tr><td>Әдісті ауыстыру керек</td><td>Қандай өзгерісті сынап көруге дайынсыз және нәтижесін қалай тексереміз?</td></tr>
+</table></div></section>
+<section class="card"><h3>Әрекет жоспарының бөліктері</h3><div class="chips">${['Бастапқы жағдай','Мақсат','Әрекет','Мерзім','Қолдау','Тексеру','Шешім'].map(x=>`<span class="pill gold">${x}</span>`).join('')}</div>
+<p style="margin-top:10px">Бір циклде бір негізгі өзгеріс жеткілікті: бірнеше нәрсені қатар өзгертсеңіз, нәтижеге не әсер еткенін түсіну қиындайды.</p></section>`,
+
+growth:s=>`${head(s,'Компас бағыттарын біріктіру','Бірнеше циклді бір кәсіби мақсатқа жинау')}
+<section class="card orn-corner"><p>Жеке кәсіби даму картасы бақылау деректерін ұзақ мерзімді даму бағытымен байланыстырады. Ол мұғалімдерді рейтингке қою құралы емес, өсуді жоспарлау құралы.</p>
+<div class="tbl"><table><tr><th>Апта</th><th>Нақты әрекет (шартты мысал)</th><th>Нәтиже дәлелі</th></tr>
+<tr><td>1</td><td>Әріптеспен бастапқы жауаптарды қарап, «негізделген жауап» анықтамасын келісу</td><td>Бастапқы бақылау жазбасы</td></tr>
+<tr><td>2–3</td><td>Екі сабақта «Неліктен?», «Мысал келтіресің бе?» сұрақтарын жоспарлап қолдану</td><td>Сұрақтар жоспары, жауап жазбалары</td></tr>
+<tr><td>4</td><td>Әріптестің сабаққа қатысуы, қай сұрақтан кейін жауап кеңейгенін талдау</td><td>Бақылау парағы, рефлексия</td></tr>
+<tr><td>5</td><td>Тірек сөйлемді не күту уақытын бейімдеу</td><td>Өзгертілген тапсырма, оқушы жұмысы</td></tr>
+<tr><td>6</td><td>Ұқсас екі сабақтың жауаптарын бастапқы дерекпен салыстыру</td><td>Қорытынды талдау, келесі қадам</td></tr></table></div></section>
+<section class="card"><div class="quote">«Төрт сабақ өткіздім» — тек орындалу есебі. Мағыналы қорытындыда оқушы жауаптарының қалай өзгергені және оны қандай дерек растайтыны айтылады.</div></section>`,
+
+'self-obs':s=>`${head(s,'Бақылау түрі','Өз сабағыңызды бақылаушының көзімен қарау')}
+<section class="card orn-corner"><h3>Өзін-өзі бақылау қадамдары</h3><ol class="steps">
+ <li><div><b>Бір фокус таңдаңыз.</b> Мысалы: «сұрағымнан кейін оқушыға ойлануға қанша уақыт беремін?»</div></li>
+ <li><div><b>Дерек көзін алдын ала дайындаңыз.</b> Оқушы жұмыстары, шығу парағы, өз уақыт жазбаңыз. Бейне не аудио тек келісіммен, ішкі талдау үшін.</div></li>
+ <li><div><b>Сабақтан кейін 10–15 минут ішінде</b> алты сұрақты рефлексияны жазыңыз.</div></li>
+ <li><div><b>Бір өзгерісті таңдап</b>, келесі ұқсас сабақта сол көрсеткішпен салыстырыңыз.</div></li>
+</ol></section>
+<section class="card"><h3>📝 Өзін-өзі бақылау парағы</h3><p style="color:var(--muted)">Парақты толтырып, қаласаңыз орынбасарға құпия хат ретінде жібере аласыз.</p>
+<div class="grid g2">
+ ${[['so1','Сабақ (пән, сынып, тақырып)'],['so2','Келісілген фокус және көрсеткіш'],['so3','Не сәтті болды? Қандай дерек растайды?'],['so4','Қандай қиындық байқалды?'],['so5','Ықтимал түсіндірме'],['so6','Келесі сабақта нені өзгертемін және қалай тексеремін?']].map(f=>`<div class="field"><label for="${f[0]}">${f[1]}</label><textarea id="${f[0]}"></textarea></div>`).join('')}
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn teacher-only" id="soSend">📨 Орынбасарға жіберу</button><button class="btn ghost" id="soCopy">📋 Мәтінді көшіру</button></div></section>`,
+
+'peer-obs':s=>`${head(s,'Бақылау түрі','Әріптестің сабағына зерттеуші ретінде бару')}
+<section class="card orn-corner"><h3>Өзара қатысудың тәртібі</h3><div class="grid g2">
+ <div><ul class="clean"><li>Рөлдер әр циклде ауысады: бақылаушы ↔ бақыланушы.</li><li>Фокусты бақыланатын мұғалім таңдайды.</li><li>Жазба тек мұғалім мен бақылаушыға қолжетімді.</li><li>Жазба аттестаттауда қолданылмайды.</li></ul></div>
+ <div class="note">Бір мұғалімге тоқсанына бір циклден артық бақыланушы рөлі берілмейді. Бақылау 10–15 минуттық кезеңмен шектеледі.</div>
+</div></section>
+<section class="card"><h3>✅ Чек-парақ және үлес есептегіш</h3><p style="color:var(--muted)">Белгіні басқан сайын ол ауысады: бос → Б → БЕ → МЖ → Қ.</p>
+ <div class="grid g2"><div class="field"><label for="poFocus">Фокус</label><input id="poFocus" placeholder="Жұптық жұмыста пікір айту және жауапты негіздеу"></div><div class="field"><label for="poTime">Кезең</label><input id="poTime" placeholder="12–22 минут, жұптық жұмыс"></div></div>
+ <div class="tbl"><table id="poTable"><tr><th>Код</th><th>1-көрсеткіш</th><th>2-көрсеткіш</th><th>Қысқа ескертпе</th></tr></table></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div><b>1-көрсеткіш:</b> <span id="poR1">—</span><div class="meter"><i id="poM1"></i></div></div>
+  <div><b>2-көрсеткіш:</b> <span id="poR2">—</span><div class="meter"><i id="poM2"></i></div></div>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn teacher-only" id="poSend">📨 Орынбасарға жіберу</button><button class="btn ghost" id="poCopy">📋 Нәтижені көшіру</button><button class="btn ghost" id="poReset">↺ Тазалау</button></div>
+</section>`,
+
+ai:s=>`${head(s,'Бақылау түрі','Жасанды интеллект жазбаны тексереді, қорытындыны адам жасайды')}
+<section class="card orn-corner"><h3>Қауіпсіздік ережелері</h3><div class="grid g2">
+ <ul class="clean"><li>Аты-жөн, мектеп, сынып литері, күн ЖИ-ге енгізілмейді.</li><li>Оқушылар тек О1, О2 кодымен.</li><li>ЖИ бақылау жазбасын жазбайды, тек тексереді.</li></ul>
+ <ul class="clean"><li>ЖИ ұсынысы баға не қорытынды ретінде қолданылмайды.</li><li>Әр ұсыныс бастапқы жазбамен салыстырылады.</li><li>ЖИ қолдану міндетті емес.</li></ul>
+</div></section>
+<section class="card"><h3>🔎 Жазбаны алдын ала тексеру (браузер ішінде, ешқайда жіберілмейді)</h3>
+ <div class="field"><label for="aiText">Бақылау жазбаңыз</label><textarea id="aiText" style="min-height:130px" placeholder="Мысалы: Сабақ қызықты өтті. О3 тапсырманы 4 минуттан кейін бастады. Оқушылар белсенді емес..."></textarea></div>
+ <button class="btn" id="aiCheck">Тексеру</button>
+ <div id="aiOut" style="margin-top:14px"></div>
+</section>
+<section class="card"><h3>ЖИ-ге арналған сұраныс үлгісі</h3>
+ <div class="note" id="aiPrompt" style="white-space:pre-wrap;max-width:none">Төменде сабақты бақылау жазбасы берілген. Онда жеке мәлімет жоқ, оқушылар кодпен белгіленген.
+1) Мәтіндегі бағалаушы немесе таңбалаушы сөздерді тауып, тізім түрінде көрсет.
+2) Әр сөйлемді «факт» немесе «интерпретация» деп белгіле және себебін бір сөйлеммен жаз.
+3) Мұғалімге қоюға болатын үш бейтарап, ашық нақтылау сұрағын ұсын.
+Жазбада жоқ деректі қоспа, мұғалімге баға берме.
+Жазба: [анонимделген мәтін]</div>
+ <button class="btn ghost" id="aiCopy" style="margin-top:10px">📋 Үлгіні көшіру</button>
+</section>`,
+
+ask:s=>`${head(s,'Байланыс','Бұл хат алмасуды тек сіз бен орынбасар көресіз')}
+<section class="card orn-corner" id="askBox"></section>`,
+
+admin:s=>`${head(s,'Тек орынбасарға','Кім кірді, қай құжатты алды, пәні бойынша қандай қиындық бар')}
+<div class="grid g4" id="adStats"></div>
+<section class="card" style="margin-top:18px"><h3>👩‍🏫 Ұстаздар</h3><div class="tbl" id="adTeachers"></div></section>
+<div class="grid g2" style="margin-top:18px">
+ <section class="card"><h3>📚 Пән бойынша қиындықтар</h3><div id="adDiff"></div></section>
+ <section class="card"><h3>🕒 Соңғы әрекеттер</h3><div class="feed" id="adFeed"></div></section>
+</div>
+<section class="card" style="margin-top:18px"><h3>💬 Құпия хаттар және кері байланыс</h3>
+ <div class="grid" style="grid-template-columns:minmax(220px,300px) 1fr"><div class="threads" id="adThreads"></div><div id="adChat"><div class="empty">Сол жақтан ұстазды таңдаңыз.</div></div></div>
+</section>`
+};
+
+/* compass svg */
+function compassSVG(interactive){
+  const dirs=[['focus','Фокус',200,46],['data','Дерек',354,200],['analysis','Талдау',200,354],['action','Әрекет',46,200]];
+  const ticks=Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,r1=i%2?150:144,r2=158;return `<line x1="${200+r1*Math.sin(a)}" y1="${200-r1*Math.cos(a)}" x2="${200+r2*Math.sin(a)}" y2="${200-r2*Math.cos(a)}" stroke="#C3922E" stroke-width="${i%6?1:2}"/>`}).join('');
+  const horns=Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30} 200 200) translate(178 14)"><use href="#horn" width="44" height="22"/></g>`).join('');
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Бақылау компасы">
+   <defs><radialGradient id="cg" cx="50%" cy="45%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F3EAD5"/></radialGradient></defs>
+   <g class="spin-r">${horns}</g>
+   <circle cx="200" cy="200" r="168" fill="url(#cg)" stroke="#C3922E" stroke-width="3"/>
+   <g class="spin">${ticks}</g>
+   <circle cx="200" cy="200" r="118" fill="none" stroke="#0D8BAE" stroke-width="1.5" stroke-dasharray="4 6"/>
+   <g class="needle"><path d="M200 70 L214 200 L200 330 L186 200Z" fill="#0D8BAE"/><path d="M200 70 L214 200 L186 200Z" fill="#C3922E"/></g>
+   <circle cx="200" cy="200" r="30" fill="#fff" stroke="#1D3340" stroke-width="2"/>
+   <text x="200" y="196" text-anchor="middle" font-family="Noto Sans" font-size="10" font-weight="700" fill="#1D3340">ОҚУШЫНЫҢ</text>
+   <text x="200" y="209" text-anchor="middle" font-family="Noto Sans" font-size="10" font-weight="700" fill="#1D3340">ОҚУЫ</text>
+   ${dirs.map(d=>`<g class="${interactive?'dir-btn':''}" data-dir="${d[0]}" ${interactive?'tabindex="0" role="button"':''}><circle cx="${d[2]}" cy="${d[3]}" r="30" fill="#0D8BAE" stroke="#fff" stroke-width="3"/><text x="${d[2]}" y="${d[3]+4}" text-anchor="middle" font-family="Noto Sans" font-size="11.5" font-weight="700" fill="#fff">${d[1]}</text></g>`).join('')}
+  </svg>`;
+}
+const DIRS={
+ focus:{e:'🎯',t:'1. Фокус — нені бақылаймыз?',p:'Кең бағытты нақты әрекетке айналдырып, 2–3 көрсеткіш пен бақылау шекарасын келісу.',q:'Бұл әрекетті көруге бола ма?',tools:'Фокус картасы (02), фокустар банкі (03)'},
+ data:{e:'📋',t:'2. Дерек — нені тіркейміз?',p:'Келісілген кезеңде уақыт, әрекет және нақты жауап тіркеледі; бақыланбаған тұс шектеу ретінде жазылады.',q:'Бұл жазбаны басқа бақылаушы түсіне ме?',tools:'Әмбебап парақ (04), чек-парақ Б/БЕ/МЖ/Қ (06)'},
+ analysis:{e:'🔍',t:'3. Талдау — қалай түсінеміз?',p:'Факт пен интерпретация бөлінеді, мұғалім рефлексиясы бірінші тыңдалады, ЖИ-айнамен жазба тексеріледі.',q:'Бұл факт пе, болжам ба?',tools:'Факт—интерпретация—сұрақ парағы (05), рефлексия (07)'},
+ action:{e:'🤝',t:'4. Әрекет — не өзгереді?',p:'Бес бөлікті кері байланыс, бір нақты қадам және қайта бақылау күні.',q:'Нәтижені қалай және қашан тексереміз?',tools:'Кері байланыс үлгісі (08), әрекет жоспары (09), даму картасы (10)'}
+};
+function showDir(k){const d=DIRS[k];document.querySelectorAll('.dir-btn').forEach(g=>g.classList.toggle('on',g.dataset.dir===k));
+ $('#dirPanel').innerHTML=`<div class="view"><div class="emo" style="font-size:2.4rem">${d.e}</div><h3>${d.t}</h3><p>${d.p}</p><p class="note"><b>Қақпашы сұрақ:</b> ${d.q}</p><p><b>Құралдар:</b> ${d.tools}</p><a class="btn sm" href="#${k}">Бөлімге өту →</a></div>`}
+
+/* ---------- rendering ---------- */
+function render(){
+  const id=curId(),s=secById(id);
+  if(S.unsubMsgs&&id!=='admin'){/* keep admin thread sub only on admin */}
+  $('#view').innerHTML=`<div class="view">${CONTENT[id](s)}${s.docs?docsBlock(id):''}</div>`;
+  markNav();$('#side').classList.remove('open');window.scrollTo({top:0,behavior:'instant'});
+  if(s.docs)renderDocs(id);
+  if(id==='model'){document.querySelectorAll('.dir-btn').forEach(g=>{g.onclick=()=>showDir(g.dataset.dir);g.onkeydown=e=>{if(e.key==='Enter')showDir(g.dataset.dir)}});showDir('focus')}
+  if(id==='peer-obs')initPO();
+  if(id==='self-obs')initSO();
+  if(id==='ai')initAI();
+  if(id==='ask')renderAsk();
+  if(id==='admin')renderAdmin();
+  logVisit(id);
+}
+window.addEventListener('hashchange',render);
+$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+$('#modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg'&&S.profile)closeModal()});
+
+/* ---------- docs ---------- */
+function allRows(){const r=[];for(const k in S.items)for(const d of S.items[k])r.push(d);return r}
+/* Google Drive сілтемелері: сайтқа кірмеген адам да ашады. Кілті — файл атауы. Бос болса, көрсетілмейді. */
+const DRIVE={
+ 'Бақылау_компасы_толық_жоба.docx':'',
+ '01_Сабақты_бақылаудың_әдістемелік_жүйесі.docx':'',
+ '02_Бақылау_фокусын_таңдау_картасы.docx':'',
+ '03_Бақылау_фокустарының_банкі.docx':'',
+ '04_Сабақты_бақылаудың_әмбебап_парағы.docx':'',
+ '05_Факт_интерпретация_және_сұрақ_парағы.docx':'',
+ '06_Оқушы_белсенділігін_бақылау_чек_парағы.docx':'',
+ '07_Сабақтан_кейінгі_мұғалім_рефлексиясы.docx':'',
+ '08_Мұғалімге_қолдаушы_кері_байланыс_беру_үлгісі.docx':'',
+ '09_Кері_байланыстан_кейінгі_әрекет_жоспары.docx':'',
+ '10_Мұғалімнің_жеке_кәсіби_даму_картасы.docx':''
+};
+/* Әр бөлімде қай құжат тұрады (сайтқа кірмегендерге көрсетіледі) */
+const PUB_DOCS={
+ idea:[['«Бақылау компасы» — педагогикалық идеяның толық мәтіні','Бақылау_компасы_толық_жоба.docx'],['01 құжат · Сабақты бақылаудың әдістемелік жүйесі','01_Сабақты_бақылаудың_әдістемелік_жүйесі.docx']],
+ focus:[['02 құжат · Бақылау фокусын таңдау картасы','02_Бақылау_фокусын_таңдау_картасы.docx'],['03 құжат · Бақылау фокустарының банкі','03_Бақылау_фокустарының_банкі.docx']],
+ data:[['04 құжат · Сабақты бақылаудың әмбебап парағы','04_Сабақты_бақылаудың_әмбебап_парағы.docx'],['05 құжат · Факт интерпретация және сұрақ парағы','05_Факт_интерпретация_және_сұрақ_парағы.docx'],['06 құжат · Оқушы белсенділігін бақылау чек парағы','06_Оқушы_белсенділігін_бақылау_чек_парағы.docx']],
+ analysis:[['07 құжат · Сабақтан кейінгі мұғалім рефлексиясы','07_Сабақтан_кейінгі_мұғалім_рефлексиясы.docx']],
+ action:[['08 құжат · Мұғалімге қолдаушы кері байланыс беру үлгісі','08_Мұғалімге_қолдаушы_кері_байланыс_беру_үлгісі.docx'],['09 құжат · Кері байланыстан кейінгі әрекет жоспары','09_Кері_байланыстан_кейінгі_әрекет_жоспары.docx']],
+ growth:[['10 құжат · Мұғалімнің жеке кәсіби даму картасы','10_Мұғалімнің_жеке_кәсіби_даму_картасы.docx']],
+ 'self-obs':[['07 құжат · Сабақтан кейінгі мұғалім рефлексиясы','07_Сабақтан_кейінгі_мұғалім_рефлексиясы.docx']],
+ 'peer-obs':[['04 құжат · Сабақты бақылаудың әмбебап парағы','04_Сабақты_бақылаудың_әмбебап_парағы.docx'],['06 құжат · Оқушы белсенділігін бақылау чек парағы','06_Оқушы_белсенділігін_бақылау_чек_парағы.docx'],['08 құжат · Мұғалімге қолдаушы кері байланыс беру үлгісі','08_Мұғалімге_қолдаушы_кері_байланыс_беру_үлгісі.docx']]
+};
+const driveBtn=(sec,title,file)=>DRIVE[file]?`<a class="btn sm" href="${esc(safeUrl(DRIVE[file]))}" target="_blank" rel="noopener" data-act="openlink" data-sec="${sec}" data-title="${esc(title)}">📄 Ашу ↗</a>`:'';
+function pubDocs(sec){return (PUB_DOCS[sec]||[]).filter(d=>DRIVE[d[1]]).map(([t,f])=>`<div class="doc"><div class="ic emo">📘</div><div class="meta"><b>${esc(t)}</b><small>${esc(f)} · Google Drive</small></div>${driveBtn(sec,t,f)}</div>`).join('')}
+function renderDocs(sec){
+  const el=$('#list-'+sec);if(!el)return;
+  const rows=S.db?(S.items[sec]||[]):[];
+  if(!rows.length){const p=pubDocs(sec);el.innerHTML=p||(S.db?`<div class="empty">Бұл бөлімге әзірге құжат қосылмаған.${S.owner?' Жоғарыдағы батырмамен Word құжат не сілтеме қосыңыз.':''}</div>`:'<div class="empty">Құжаттар сайтқа кіргенде көрінеді.</div>');return}
+  el.innerHTML=rows.map(r=>{
+    const isLink=r.kind==='link';
+    const del=S.owner?`<button class="btn sm danger" data-act="del" data-sec="${sec}" data-id="${esc(r.id)}" title="Өшіру">🗑️</button>`:'';
+    if(isLink)return `<div class="doc"><div class="ic link emo">🔗</div><div class="meta"><b>${esc(r.title)}</b><small>${esc(r.url)}</small></div><a class="btn sm ghost" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener" data-act="openlink" data-sec="${sec}" data-title="${esc(r.title)}">Ашу ↗</a>${del}</div>`;
+    const ic=/\.pdf$/i.test(r.filename)?'📕':/\.(pptx?)$/i.test(r.filename)?'📙':/\.(xlsx?)$/i.test(r.filename)?'📗':'📘';
+    return `<div class="doc"><div class="ic emo">${ic}</div><div class="meta"><b>${esc(r.title)}</b><small>${esc(r.filename)} · ${(r.size/1024).toFixed(0)} КБ · ${fmt(r.at)}</small></div>${driveBtn(sec,r.title,r.filename)}${S.dl||!DRIVE[r.filename]?`<button class="btn sm${DRIVE[r.filename]?' ghost':''}" data-act="get" data-sec="${sec}" data-id="${esc(r.id)}">⬇️ Жүктеп алу</button>`:''}${del}</div>`;
+  }).join('');
+}
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:'#';
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,sec=b.dataset.sec;
+  if(a==='upload')return pickUpload(sec);
+  if(a==='addlink')return addLink(sec);
+  if(a==='del')return delItem(sec,b.dataset.id);
+  if(a==='get')return getFile(sec,b.dataset.id,b);
+  if(a==='openlink')return logDownload(sec,b.dataset.title,'link');
+});
+function pickUpload(sec){
+  if(!S.owner){toast('Құжат жүктеу тек орынбасарға қолжетімді.');return}
+  modal(`<h3>⬆️ Құжат жүктеу</h3><p style="color:var(--muted)">Бөлім: <b>${esc(secById(sec).t)}</b></p>
+  <div class="field"><label for="upFile">Файл (.docx, .doc, .pdf, .pptx, .xlsx — 10 МБ дейін)</label><input type="file" id="upFile" accept=".docx,.doc,.pdf,.pptx,.xlsx"></div>
+  <div class="field"><label for="upTitle">Құжат атауы</label><input id="upTitle" placeholder="Мысалы: Бақылау фокусын таңдау картасы"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="upNo">Болдырмау</button><button class="btn" id="upGo">Жүктеу</button></div>`);
+  $('#upFile').onchange=()=>{const f=$('#upFile').files[0];if(f&&!$('#upTitle').value)$('#upTitle').value=f.name.replace(/\.[^.]+$/,'')};
+  $('#upNo').onclick=closeModal;
+  $('#upGo').onclick=async()=>{
+    const f=$('#upFile').files[0];if(!f){toast('Файлды таңдаңыз');return}
+    if(f.size>10*1024*1024){toast('Файл 10 МБ-тан үлкен');return}
+    const btn=$('#upGo');btn.disabled=true;btn.textContent='Жүктелуде…';
+    try{
+      const b64=await toB64(f);
+      const bid='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      await putBlob(bid,b64,f.size,p=>{btn.textContent='Жүктелуде… '+p+'%'});
+      const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      await S.db.doc(`sections/${sec}/items/${id}`).set({kind:'file',title:($('#upTitle').value||f.name).slice(0,160),filename:f.name.slice(0,160),size:f.size,blobId:bid,at:Date.now()});
+      closeModal();toast('Құжат жүктелді ✅');
+    }catch(err){btn.disabled=false;btn.textContent='Жүктеу';toast('Жүктеу сәтсіз: '+(err&&err.code||'қате'))}
+  };
+}
+
+const CH=200000;
+async function putBlob(bid,b64,size,prog){const n=Math.ceil(b64.length/CH);for(let i=0;i<n;i++){await S.db.doc(`blobs/${bid}/c/${String(i).padStart(4,'0')}`).set({d:b64.slice(i*CH,(i+1)*CH)});prog&&prog(Math.round((i+1)/n*100))}await S.db.doc('blobs/'+bid).set({n,size,at:Date.now()})}
+async function getBlob(bid){const m=await S.db.doc('blobs/'+bid).get();if(!m.exists)throw {code:'missing'};const n=m.data().n;let out='';for(let i=0;i<n;i++){const c=await S.db.doc(`blobs/${bid}/c/${String(i).padStart(4,'0')}`).get();if(!c.exists)throw {code:'missing'};out+=c.data().d}return out}
+async function delBlob(bid){const m=await S.db.doc('blobs/'+bid).get();if(m.exists){const n=m.data().n;for(let i=0;i<n;i++)await S.db.doc(`blobs/${bid}/c/${String(i).padStart(4,'0')}`).delete()}await S.db.doc('blobs/'+bid).delete()}
+let migrating=false;
+async function migrateAssets(){if(!S.owner||migrating)return;migrating=true;const done={};
+ for(const sec in S.items)for(const r of S.items[sec]){if(r.kind!=='file'||r.blobId||!r.assetId)continue;
+  try{if(!done[r.assetId]){const ex=await S.db.doc('blobs/'+r.assetId).get();if(!ex.exists){const resp=await fetch('/_blob/'+r.assetId);if(!resp.ok)continue;let t=(await resp.text()).trim();if(r.enc!=='b64'){const buf=new Uint8Array(await (await fetch('/_blob/'+r.assetId)).arrayBuffer());let bin='';for(let i=0;i<buf.length;i++)bin+=String.fromCharCode(buf[i]);t=btoa(bin)}await putBlob(r.assetId,t,r.size)}done[r.assetId]=1}
+   await S.db.doc(`sections/${sec}/items/${r.id}`).update({blobId:r.assetId})}catch(e){}}
+ migrating=false}
+function toB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
+function addLink(sec){
+  modal(`<h3>🔗 Сілтеме қосу</h3><div class="field"><label for="lkTitle">Атауы</label><input id="lkTitle" placeholder="Мысалы: Lesson Study нұсқаулығы"></div><div class="field"><label for="lkUrl">Сілтеме (https://…)</label><input id="lkUrl" placeholder="https://"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="lkNo">Болдырмау</button><button class="btn gold" id="lkGo">Қосу</button></div>`);
+  $('#lkNo').onclick=closeModal;
+  $('#lkGo').onclick=async()=>{const u=$('#lkUrl').value.trim(),t=$('#lkTitle').value.trim()||u;
+    if(!/^https?:\/\/\S+\.\S+/i.test(u)){toast('Сілтеме https:// деп басталуы керек');return}
+    try{const id='l'+Date.now().toString(36);await S.db.doc(`sections/${sec}/items/${id}`).set({kind:'link',title:t.slice(0,160),url:u.slice(0,800),at:Date.now()});closeModal();toast('Сілтеме қосылды ✅')}catch(err){toast('Сақталмады: '+(err&&err.code||'қате'))}};
+}
+async function delItem(sec,id){
+  const row=(S.items[sec]||[]).find(r=>r.id===id);if(!row)return;
+  if(!await confirmBox(`«${row.title}» бөлімнен өшірілсін бе?`))return;
+  try{
+    await S.db.doc(`sections/${sec}/items/${id}`).delete();
+    const key=row.blobId||row.assetId;const still=allRows().some(r=>r.id!==id&&((r.blobId||r.assetId)===key));
+    if(key&&!still){if(row.blobId){try{await delBlob(row.blobId)}catch(e){}}if(row.assetId&&S.assets){try{await S.assets.delete(row.assetId)}catch(e){}}}
+    toast('Өшірілді');
+  }catch(err){toast('Өшірілмеді: '+(err&&err.code||'қате'))}
+}
+async function getFile(sec,id,btn){
+  const row=(S.items[sec]||[]).find(r=>r.id===id);if(!row)return;
+  btn.disabled=true;const old=btn.textContent;btn.textContent='Дайындалуда…';
+  try{
+    let data;
+    const dec=t=>{const bin=atob(t.trim());const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u])};
+    if(row.blobId){data=dec(await getBlob(row.blobId))}
+    else{const resp=await fetch('/_blob/'+row.assetId);if(!resp.ok)throw {code:'missing'};data=row.enc==='b64'?dec(await resp.text()):await resp.blob()}
+    if(S.dl){await S.dl.save({filename:row.filename,data});toast('Құжат сақталды ✅')}
+    else{const url=URL.createObjectURL(data);const a=document.createElement('a');a.href=url;a.download=row.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+    logDownload(sec,row.title,'file');
+  }catch(err){if(err&&err.code==='declined')toast('Жүктеу тоқтатылды');else toast('Құжатты алу мүмкін болмады')}
+  btn.disabled=false;btn.textContent=old;
+}
+
+/* ---------- activity logging (teachers) ---------- */
+let actTimer=null;
+function saveAct(){if(!S.db||S.owner||!S.uid||!S.act)return;clearTimeout(actTimer);actTimer=setTimeout(()=>{const snap=JSON.parse(JSON.stringify(S.act));S.actQ=S.actQ.then(()=>S.db.doc('activity/'+S.uid).set(snap)).catch(()=>{})},1200)}
+function logVisit(sec){if(!S.act||S.owner)return;S.act.visits[sec]=(S.act.visits[sec]||0)+1;S.act.lastSeen=Date.now();S.act.lastSection=sec;S.act.events.unshift({t:Date.now(),type:'visit',sec});S.act.events=S.act.events.slice(0,40);saveAct()}
+function logDownload(sec,title,kind){if(!S.act||S.owner)return;S.act.downloads.unshift({t:Date.now(),sec,title:String(title).slice(0,160),kind});S.act.downloads=S.act.downloads.slice(0,80);S.act.dlCount=(S.act.dlCount||0)+1;S.act.events.unshift({t:Date.now(),type:kind==='link'?'link':'download',sec,title:String(title).slice(0,160)});S.act.events=S.act.events.slice(0,40);saveAct()}
+
+/* ---------- profile ---------- */
+function profileModal(first){
+  const p=S.profile||{};const tags=new Set(p.diffTags||[]);
+  modal(`<h3>${first?'Қош келдіңіз! 🧭':'Профиль'}</h3><p style="color:var(--muted)">Аты-жөніңіз бен пәніңізді жазыңыз. Бұл мәліметті тек орынбасар көреді.</p>
+  <div class="field"><label for="pfName">Аты-жөні</label><input id="pfName" value="${esc(p.name||'')}" placeholder="Мысалы: Әлиева Динара Серікқызы"></div>
+  <div class="field"><label for="pfSubj">Пәні</label><input id="pfSubj" value="${esc(p.subject||'')}" placeholder="Мысалы: математика"></div>
+  <div class="field"><label>Пәніңіз бойынша қандай қиындық бар? (бірнешеуін таңдауға болады)</label><div class="chips" id="pfTags">${DIFFS.map(d=>`<button type="button" class="chip ${tags.has(d)?'on':''}">${d}</button>`).join('')}</div></div>
+  <div class="field"><label for="pfDiff">Қиындықты өз сөзіңізбен жазыңыз</label><textarea id="pfDiff" placeholder="Мысалы: 8-сыныпта жұптық жұмыста оқушылардың бір бөлігі пікір айтпайды">${esc(p.difficulty||'')}</textarea></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end">${first?'':'<button class="btn ghost" id="pfNo">Жабу</button>'}<button class="btn" id="pfGo">${first?'Кіру':'Сақтау'}</button></div>`);
+  document.querySelectorAll('#pfTags .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+  if(!first)$('#pfNo').onclick=closeModal;
+  $('#pfGo').onclick=async()=>{
+    const name=$('#pfName').value.trim(),subject=$('#pfSubj').value.trim();
+    if(name.length<3||subject.length<2){toast('Аты-жөні мен пәнін толтырыңыз');return}
+    const data={name:name.slice(0,120),subject:subject.slice(0,80),difficulty:$('#pfDiff').value.trim().slice(0,1500),diffTags:[...document.querySelectorAll('#pfTags .chip.on')].map(c=>c.textContent),createdAt:p.createdAt||Date.now(),updatedAt:Date.now()};
+    try{await S.db.doc('profiles/'+S.uid).set(data);S.profile=data;closeModal();updateWho();toast('Сақталды ✅');render()}catch(err){toast('Сақталмады. Сізге сайтта «Contributor» құқығы керек болуы мүмкін.')}
+  };
+}
+function updateWho(){
+  const inn=S.owner||(S.profile&&booted.t);
+  $('#outBtn').hidden=!inn;$('#inBtn').hidden=!!inn;if(!inn){$('#whoAv').textContent='?';$('#whoName').textContent='Кірмеген'}
+  renderNavAuthOnly();
+  if(S.owner){$('#whoAv').textContent='БА';$('#whoName').textContent=OWNER_NAME+' · орынбасар'}
+  else if(S.profile){$('#whoAv').textContent=initials(S.profile.name);$('#whoName').textContent=S.profile.name+' · '+S.profile.subject}
+  const u=S.owner?unreadAdmin():(unreadMine()?1:0);$('#whoBadge').innerHTML=u?`<span class="badge">${u}</span>`:'';
+}
+$('#whoBtn').onclick=()=>{if(!S.db||!S.uid){toast('Кіру үшін сайтты claude.ai-да ашыңыз');return}
+ modal(`<h3>${S.owner?'👑 Орынбасар':'👩‍🏫 '+esc(S.profile?S.profile.name:'Ұстаз')}</h3><p style="color:var(--muted)">${S.owner?'Панель пароль арқылы ашылды.':esc(S.profile?S.profile.subject:'')}</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${S.owner?'<button class="btn ghost" id="wChg">🔑 Парольді өзгерту</button>':'<button class="btn ghost" id="wPf">✏️ Профильді өзгерту</button>'}<button class="btn danger" id="wOut">🚪 Шығу</button><button class="btn" onclick="closeModal()">Жабу</button></div>`);
+ $('#wOut').onclick=logout;
+ if($('#wPf'))$('#wPf').onclick=()=>profileModal(false);
+ if($('#wChg'))$('#wChg').onclick=changePass;};
+function changePass(){modal(`<h3>🔑 Парольді өзгерту</h3><div class="field"><label for="cpOld">Қазіргі пароль</label><input id="cpOld" type="password"></div><div class="field"><label for="cpN1">Жаңа пароль</label><input id="cpN1" type="password"></div><div class="field"><label for="cpN2">Қайталаңыз</label><input id="cpN2" type="password"></div><p class="gate-err" id="cpErr"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Болдырмау</button><button class="btn gold" id="cpGo">Сақтау</button></div>`);
+ $('#cpGo').onclick=async()=>{const e=m=>$('#cpErr').textContent=m;if(await sha(S.passCfg.salt+$('#cpOld').value)!==S.passCfg.hash)return e('Қазіргі пароль қате.');const a=$('#cpN1').value;if(a.length<6)return e('Кемінде 6 таңба.');if(a!==$('#cpN2').value)return e('Парольдер сәйкес емес.');const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');const hash=await sha(salt+a);try{await S.db.doc('config/admin').set({salt,hash,at:Date.now()});S.passCfg={salt,hash};ss.set('bk_in','a:'+hash.slice(0,16));closeModal();toast('Пароль өзгертілді 🔐')}catch(x){e('Сақталмады.')}};}
+
+function renderNavAuthOnly(){if(typeof booted!=='undefined'&&$('#side .nav-auth')){const inn=S.owner||(S.profile&&booted.t);const has=$('#side [data-auth=out]');if(!!has!==!!inn)renderNav()}}
+function openLogin(){if(!S.db){toast('Кіру үшін сайтты қайта ашыңыз');return}showGate()}
+async function askLogout(){modal(`<h3>🚪 Шығу</h3><p>${S.owner?'Орынбасар панелінен шығасыз ба? Келесі жолы пароль қайта сұралады.':'Сайттан шығасыз ба? Қайта кіргенде аты-жөніңізді енгізесіз.'}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Қалу</button><button class="btn danger" id="loGo">Иә, шығу</button></div>`);$('#loGo').onclick=logout}
+$('#outBtn').onclick=askLogout;$('#inBtn').onclick=openLogin;
+/* ---------- private messaging ---------- */
+const unreadMine=()=>{const t=S.myThread;return !!(t&&t.lastFrom==='a'&&t.lastAt>(t.teacherSeen||0))};
+const unreadAdmin=()=>Object.values(S.threads).filter(t=>t.lastFrom==='t'&&t.lastAt>(t.adminSeen||0)).length;
+async function sendMsg(tid,text,from){
+  text=text.trim();if(!text)return false;
+  const now=Date.now();
+  await S.db.collection(`threads/${tid}/m`).add({from,text:text.slice(0,4000),at:now});
+  const meta={lastAt:now,lastFrom:from,preview:text.slice(0,90)};
+  if(from==='t')meta.teacherSeen=now;else meta.adminSeen=now;
+  const ref=S.db.doc('threads/'+tid);const ex=await ref.get();
+  if(ex.exists)await ref.update(meta);else await ref.set(meta);
+  return true;
+}
+function chatHTML(title,sub){return `<div class="chat"><div class="chat-head"><span class="emo" style="font-size:1.4rem">🔐</span><div style="flex:1"><b>${esc(title)}</b><div class="lock">🔒 ${esc(sub)}</div></div></div><div class="msgs" id="msgs"></div><div class="composer"><textarea id="msgIn" placeholder="Сұрағыңызды жазыңыз…" aria-label="Хабарлама"></textarea><button class="btn" id="msgGo">Жіберу ➤</button></div></div>`}
+function drawMsgs(list,meSide){const el=$('#msgs');if(!el)return;
+  el.innerHTML=list.length?list.map(m=>`<div class="msg ${m.from===meSide?'me':'them'}">${esc(m.text)}<small>${m.from==='a'?'Орынбасар':'Ұстаз'} · ${fmt(m.at)}</small></div>`).join(''):'<div class="empty">Әзірге хат жоқ. Бірінші сұрақты жазыңыз.</div>';
+  el.scrollTop=el.scrollHeight}
+function renderAsk(){
+  const box=$('#askBox');if(!box)return;
+  if(!S.db){box.innerHTML='<div class="empty">Құпия хат алмасу сайтты claude.ai-да өз аккаунтыңызбен ашқанда жұмыс істейді.</div>';return}
+  if(S.owner){box.innerHTML='<p>Ұстаздардың хаттары <a href="#admin">Орынбасар панелінде</a> жиналады.</p>';return}
+  box.innerHTML=chatHTML('Байбақы Айтжан Қайриденқызы','тек сіз бен орынбасар көресіз');
+  drawMsgs(S.myMsgs,'t');
+  const go=async()=>{const t=$('#msgIn');const v=t.value;if(!v.trim())return;$('#msgGo').disabled=true;try{await sendMsg(S.uid,v,'t');t.value='';toast('Жіберілді ✅')}catch(e){toast('Жіберілмеді. Contributor құқығын тексеріңіз.')}$('#msgGo').disabled=false};
+  $('#msgGo').onclick=go;$('#msgIn').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))go()};
+  markSeenTeacher();
+}
+async function markSeenTeacher(){const t=S.myThread;if(!t||!unreadMine())return;try{await S.db.doc('threads/'+S.uid).update({teacherSeen:Date.now()})}catch(e){}}
+async function sendToDeputy(text){
+  if(!S.db||S.owner||!S.uid){toast('Жіберу үшін сайтқа ұстаз ретінде кіріңіз');return}
+  try{await sendMsg(S.uid,text,'t');toast('Орынбасарға жіберілді ✅')}catch(e){toast('Жіберілмеді')}
+}
+
+/* ---------- admin ---------- */
+function teacherList(){return Object.entries(S.profiles).map(([id,p])=>({id,...p,act:S.acts[id]||{},thr:S.threads[id]||null})).sort((a,b)=>((b.act.lastSeen||0)-(a.act.lastSeen||0)))}
+function renderAdmin(){
+  if(!S.owner||!$('#adStats'))return;
+  const T=teacherList();const day=Date.now()-864e5;
+  const dl=T.reduce((s,t)=>s+(t.act.dlCount||0),0);
+  $('#adStats').innerHTML=[[T.length,'тіркелген ұстаз','👩‍🏫'],[T.filter(t=>(t.act.lastSeen||0)>day).length,'соңғы 24 сағатта кірді','🟢'],[dl,'құжат жүктелді','⬇️'],[unreadAdmin(),'жауапсыз хат','💬']].map(x=>`<div class="stat"><span class="emo">${x[2]}</span><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('#adTeachers').innerHTML=T.length?`<table><tr><th>Ұстаз</th><th>Пәні</th><th>Соңғы кіру</th><th>Ашқан бөлімдері</th><th>Алған құжаттары</th><th>Қиындығы</th><th></th></tr>${T.map(t=>{
+    const vis=Object.entries(t.act.visits||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill">${esc((secById(k)||{}).t||k)} · ${v}</span>`).join('')||'—';
+    const docs=(t.act.downloads||[]).slice(0,6).map(d=>`<div style="font-size:.82rem">${d.kind==='link'?'🔗':'📘'} ${esc(d.title)} <span style="color:var(--muted)">(${esc((secById(d.sec)||{}).t||d.sec)})</span></div>`).join('')||'—';
+    const diff=(t.diffTags||[]).map(x=>`<span class="pill rose">${esc(x)}</span>`).join('')+(t.difficulty?`<div style="font-size:.85rem;margin-top:4px">${esc(t.difficulty)}</div>`:'');
+    return `<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.subject)}</td><td style="white-space:nowrap">${fmt(t.act.lastSeen)}</td><td>${vis}</td><td>${docs}</td><td>${diff||'—'}</td><td><button class="btn sm" data-open="${esc(t.id)}">💬</button></td></tr>`}).join('')}</table>`:'<div class="empty" style="margin:12px">Әзірге ұстаздар тіркелмеген. Сайтты ұстаздарға «Contributor» құқығымен бөлісіңіз.</div>';
+  const bySub={};T.forEach(t=>{const k=(t.subject||'—').toLowerCase();(bySub[k]=bySub[k]||[]).push(t)});
+  $('#adDiff').innerHTML=Object.keys(bySub).length?Object.entries(bySub).map(([k,arr])=>{const c={};arr.forEach(t=>(t.diffTags||[]).forEach(x=>c[x]=(c[x]||0)+1));return `<div style="margin-bottom:12px"><b style="text-transform:capitalize">${esc(k)}</b> <span style="color:var(--muted);font-size:.85rem">(${arr.length} ұстаз)</span><div>${Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([x,n])=>`<span class="pill rose">${esc(x)} · ${n}</span>`).join('')||'<span style="color:var(--muted);font-size:.85rem">қиындық белгіленбеген</span>'}</div></div>`}).join(''):'<div class="empty">Дерек жоқ</div>';
+  const ev=[];T.forEach(t=>(t.act.events||[]).forEach(e=>ev.push({...e,n:t.name})));ev.sort((a,b)=>b.t-a.t);
+  $('#adFeed').innerHTML=ev.length?ev.slice(0,40).map(e=>`<div>${e.type==='login'?'🚪':e.type==='visit'?'👀':e.type==='link'?'🔗':'⬇️'} <b>${esc(e.n)}</b> ${e.type==='login'?'сайтқа кірді':e.type==='visit'?'бөлімді ашты: '+esc((secById(e.sec)||{}).t||e.sec):(e.type==='link'?'сілтемені ашты: ':'құжат алды: ')+esc(e.title||'')} <span style="color:var(--muted)">· ${fmt(e.t)}</span></div>`).join(''):'<div class="empty">Әрекет жоқ</div>';
+  drawThreads();
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{openThread(b.dataset.open);$('#adChat').scrollIntoView({behavior:'smooth',block:'center'})});
+}
+function drawThreads(){
+  const el=$('#adThreads');if(!el)return;
+  const T=teacherList().sort((a,b)=>((b.thr&&b.thr.lastAt)||0)-((a.thr&&a.thr.lastAt)||0));
+  el.innerHTML=T.length?T.map(t=>{const un=t.thr&&t.thr.lastFrom==='t'&&t.thr.lastAt>(t.thr.adminSeen||0);return `<button class="thr ${S.cur===t.id?'on':''}" data-thr="${esc(t.id)}"><span class="av">${esc(initials(t.name))}</span><span style="flex:1;min-width:0"><b style="display:block">${esc(t.name)}</b><small style="color:var(--muted)">${esc(t.subject)}${t.thr?' · '+esc(t.thr.preview||''):''}</small></span>${un?'<span class="badge">жаңа</span>':''}</button>`}).join(''):'<div class="empty">Хат жоқ</div>';
+  el.querySelectorAll('[data-thr]').forEach(b=>b.onclick=()=>openThread(b.dataset.thr));
+}
+function openThread(tid){
+  S.cur=tid;if(S.unsubMsgs)S.unsubMsgs();S.adminMsgs=[];
+  const p=S.profiles[tid]||{};
+  $('#adChat').innerHTML=chatHTML(p.name||'Ұстаз',(p.subject||'')+' · тек сіз бен ұстаз көресіз');
+  $('#msgIn').placeholder='Кері байланыс не жауап жазыңыз…';
+  drawMsgs([], 'a');drawThreads();
+  S.unsubMsgs=S.db.collection(`threads/${tid}/m`).orderBy('at').limit(500).onSnapshot(sn=>{S.adminMsgs=sn.docs.map(d=>d.data());if(S.cur===tid)drawMsgs(S.adminMsgs,'a')},()=>{});
+  const go=async()=>{const t=$('#msgIn');if(!t.value.trim())return;$('#msgGo').disabled=true;try{await sendMsg(tid,t.value,'a');t.value=''}catch(e){toast('Жіберілмеді')}$('#msgGo').disabled=false};
+  $('#msgGo').onclick=go;$('#msgIn').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))go()};
+  const th=S.threads[tid];if(th&&th.lastFrom==='t'&&th.lastAt>(th.adminSeen||0))S.db.doc('threads/'+tid).update({adminSeen:Date.now()}).catch(()=>{});
+}
+
+/* ---------- tools ---------- */
+const MARKS=['','B','BE','MJ','Q'],LBL={'':'·',B:'Б',BE:'БЕ',MJ:'МЖ',Q:'Қ'};
+let PO=Array.from({length:8},()=>['','','']);
+function initPO(){
+  const t=$('#poTable');t.innerHTML='<tr><th>Код</th><th>1-көрсеткіш</th><th>2-көрсеткіш</th><th>Қысқа ескертпе</th></tr>'+PO.map((r,i)=>`<tr><td><b>О${i+1}</b></td><td><button class="mark ${r[0]}" data-r="${i}" data-c="0">${LBL[r[0]]}</button></td><td><button class="mark ${r[1]}" data-r="${i}" data-c="1">${LBL[r[1]]}</button></td><td><input data-n="${i}" value="${esc(r[2])}" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 8px" aria-label="О${i+1} ескертпе"></td></tr>`).join('');
+  t.querySelectorAll('.mark').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,c=+b.dataset.c;PO[i][c]=MARKS[(MARKS.indexOf(PO[i][c])+1)%5];b.className='mark '+PO[i][c];b.textContent=LBL[PO[i][c]];calcPO()});
+  t.querySelectorAll('input[data-n]').forEach(x=>x.oninput=()=>PO[+x.dataset.n][2]=x.value);
+  calcPO();
+  $('#poReset').onclick=()=>{PO=Array.from({length:8},()=>['','','']);initPO()};
+  $('#poCopy').onclick=()=>copy(poText());
+  $('#poSend').onclick=()=>sendToDeputy(poText());
+}
+function share(c){const b=PO.filter(r=>r[c]==='B').length,be=PO.filter(r=>r[c]==='BE').length,mj=PO.filter(r=>r[c]==='MJ').length,q=PO.filter(r=>r[c]==='Q').length;return {b,be,mj,q,p:(b+be)?b/(b+be)*100:null}}
+function calcPO(){[0,1].forEach(c=>{const s=share(c);$('#poR'+(c+1)).textContent=s.p===null?'есептелмейді (Б+БЕ = 0)':`${s.b}/${s.b+s.be} = ${s.p.toFixed(1).replace('.',',')}%  · МЖ: ${s.mj}, Қ: ${s.q}`;$('#poM'+(c+1)).style.width=(s.p||0)+'%'})}
+function poText(){const s1=share(0),s2=share(1);const f=x=>x.p===null?'есептелмейді':`${x.b}/${x.b+x.be} (${x.p.toFixed(1)}%)`;
+ return `✅ ӨЗАРА БАҚЫЛАУ ЧЕК-ПАРАҒЫ\nФокус: ${$('#poFocus').value||'—'}\nКезең: ${$('#poTime').value||'—'}\n`+PO.map((r,i)=>`О${i+1}: ${LBL[r[0]]} | ${LBL[r[1]]}${r[2]?' — '+r[2]:''}`).join('\n')+`\n1-көрсеткіш: ${f(s1)}; 2-көрсеткіш: ${f(s2)}`}
+function initSO(){const t=()=>'📝 ӨЗ САБАҒЫМДЫ БАҚЫЛАУ\n'+[['so1','Сабақ'],['so2','Фокус'],['so3','Сәтті болғаны'],['so4','Қиындық'],['so5','Түсіндірме'],['so6','Келесі қадам']].map(([id,l])=>`${l}: ${$('#'+id).value.trim()||'—'}`).join('\n');
+ $('#soCopy').onclick=()=>copy(t());$('#soSend').onclick=()=>{if(!$('#so6').value.trim()&&!$('#so3').value.trim()){toast('Парақты толтырыңыз');return}sendToDeputy(t())}}
+const EVAL=['нашар','әлсіз','ынтасыз','жақсы','керемет','тамаша','қызықты','белсенді емес','белсенді','жалықты','түсінбеді','дұрыс емес','дұрыс','сәтті','сәтсіз','тым қиын','жалқау','мықты','зерек','қабілетсіз','тәртіпсіз','ештеңе','бәрі','ешкім'];
+function initAI(){
+  $('#aiCopy').onclick=()=>copy($('#aiPrompt').textContent);
+  $('#aiCheck').onclick=()=>{
+    const txt=$('#aiText').value;if(!txt.trim()){toast('Жазбаны енгізіңіз');return}
+    const found=new Set();let h=esc(txt);
+    EVAL.slice().sort((a,b)=>b.length-a.length).forEach(w=>{const re=new RegExp('(^|[^А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІіЁё])('+w+')(?=[^А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІіЁё]|$)','gi');if(re.test(h)){found.add(w);h=h.replace(re,'$1<span class="hl">$2</span>')}});
+    const names=[...txt.matchAll(/(?:^|[^.!?\n]\s)([А-ЯӘҒҚҢӨҰҮҺІЁ][а-яәғқңөұүһіё]{2,}(?:ов|ев|ова|ева|ұлы|қызы|бек|гүл)\b)/g)].map(m=>m[1]);
+    const sents=txt.split(/(?<=[.!?])\s+/).filter(x=>x.trim());
+    const facts=sents.filter(s=>/\d/.test(s)||/О\d/.test(s)).length;
+    $('#aiOut').innerHTML=`<div class="note" style="max-width:none;line-height:1.9">${h.replace(/\n/g,'<br>')}</div>
+    <div class="grid g3" style="margin-top:12px">
+     <div class="stat"><b>${found.size}</b><span>бағалаушы сөз: ${[...found].map(esc).join(', ')||'жоқ'}</span></div>
+     <div class="stat"><b>${facts}/${sents.length}</b><span>сөйлемде сан не О-код бар</span></div>
+     <div class="stat"><b style="color:${names.length?'var(--rose)':'var(--ok)'}">${names.length?'⚠️':'✅'}</b><span>${names.length?'Ықтимал аты-жөн: '+names.map(esc).join(', ')+'. ЖИ-ге жібермес бұрын өшіріңіз.':'Ықтимал аты-жөн табылмады'}</span></div>
+    </div>`;
+  };
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Көшірілді 📋')}catch(e){modal(`<h3>Мәтінді көшіріңіз</h3><textarea style="width:100%;min-height:200px">${esc(t)}</textarea><div style="text-align:right;margin-top:8px"><button class="btn" onclick="closeModal()">Жабу</button></div>`)}}
+
+/* ---------- login gate ---------- */
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+async function sha(txt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function gateHTML(){
+ const p=S.profile||{};const tags=new Set(p.diffTags||[]);
+ return `<div class="gate-card">
+  <div class="band"></div>
+  <div class="gate-top"><div class="gate-compass" aria-hidden="true">${compassSVG(false)}</div>
+   <div><div class="eyebrow">Ұстаздарға арналған әдістемелік алаң</div><h2 style="margin:0">Бақылау компасы</h2><p style="color:var(--muted);margin:0">Авторы: Байбақы Айтжан Қайриденқызы</p></div></div>
+  <div class="tabs" role="tablist"><button class="tab ${S.ownerAcct&&!S.local?'':'on'}" data-tab="t" role="tab">👩‍🏫 Ұстаз ретінде кіру</button><button class="tab ${S.ownerAcct&&!S.local?'on':''}" data-tab="a" role="tab">👑 Орынбасар</button></div>
+  <div class="pane" id="paneT" ${S.ownerAcct&&!S.local?'hidden':''}>
+   <div class="field"><label for="gName">Аты-жөніңіз</label><input id="gName" autocomplete="name" value="${esc(p.name||'')}" placeholder="Мысалы: Әлиева Динара Серікқызы"></div>
+   <div class="field"><label for="gSubj">Пәніңіз</label><input id="gSubj" value="${esc(p.subject||'')}" placeholder="Мысалы: математика"></div>
+   <details ${p.name?'':'open'}><summary>Пәніңіз бойынша қандай қиындық бар? <span style="color:var(--muted)">(міндетті емес)</span></summary>
+    <div class="chips" id="gTags" style="margin:10px 0">${DIFFS.map(d=>`<button type="button" class="chip ${tags.has(d)?'on':''}">${d}</button>`).join('')}</div>
+    <div class="field"><label for="gDiff">Өз сөзіңізбен</label><textarea id="gDiff" placeholder="Мысалы: жұптық жұмыста оқушылардың бір бөлігі пікір айтпайды">${esc(p.difficulty||'')}</textarea></div>
+   </details>
+   <button class="btn" id="gGoT" style="width:100%;justify-content:center;margin-top:8px">Кіру →</button>
+   ${S.ownerAcct&&!S.local?'<p class="note" style="margin-top:10px">Сіз сайт иесінің аккаунтымен кірдіңіз. Орынбасар панелі үшін «Орынбасар» қойындысын таңдаңыз.</p>':''}
+  </div>
+  <div class="pane" id="paneA" ${S.ownerAcct&&!S.local?'':'hidden'}>
+   ${!S.ownerAcct?'<div class="note">🔒 Орынбасар панелі тек орынбасардың аккаунтынан, пароль арқылы ашылады.</div>':
+     S.hasPass?`<div class="field"><label for="gPass">Пароль</label><input id="gPass" type="password" autocomplete="current-password"></div><button class="btn gold" id="gGoA" style="width:100%;justify-content:center">🔓 Панельді ашу</button>`:
+     `<p class="note">Алғаш кіріп тұрсыз. Орынбасар панелі үшін пароль ойлап табыңыз (кемінде 6 таңба).</p><div class="field"><label for="gNew1">Жаңа пароль</label><input id="gNew1" type="password" autocomplete="new-password"></div><div class="field"><label for="gNew2">Парольді қайталаңыз</label><input id="gNew2" type="password" autocomplete="new-password"></div><button class="btn gold" id="gSet" style="width:100%;justify-content:center">Парольді сақтап, кіру</button>`}
+  </div>
+  <p class="gate-err" id="gErr" role="alert"></p>
+  <p style="text-align:center;margin:6px 0 0"><button class="btn sm ghost" id="gSkip" type="button">Кірмей қарау (тек оқу)</button></p>
+ </div>`;
+}
+function showGate(){
+ const g=$('#gate');g.innerHTML=gateHTML();g.classList.add('show');document.body.classList.add('gated');
+ g.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{g.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#paneT').hidden=t.dataset.tab!=='t';$('#paneA').hidden=t.dataset.tab!=='a';$('#gErr').textContent=''});
+ g.querySelectorAll('#gTags .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+ const err=m=>{$('#gErr').textContent=m};
+ $('#gGoT').onclick=async()=>{
+  const name=$('#gName').value.trim().replace(/\s+/g,' '),subject=$('#gSubj').value.trim();
+  if(name.split(' ').length<2||name.length<5)return err('Аты-жөніңізді толық жазыңыз (тегі мен аты).');
+  if(subject.length<2)return err('Пәніңізді жазыңыз.');
+  if(S.local){S.uid='t'+(await sha(name.toLowerCase())).slice(0,20);ss.set('bk_uid',S.uid);const ex=await S.db.doc('profiles/'+S.uid).get();S.profile=ex.exists?ex.data():null}
+  const p=S.profile||{};
+  const data={name:name.slice(0,120),subject:subject.slice(0,80),difficulty:$('#gDiff').value.trim().slice(0,1500),diffTags:[...document.querySelectorAll('#gTags .chip.on')].map(c=>c.textContent),createdAt:p.createdAt||Date.now(),updatedAt:Date.now(),lastLogin:Date.now()};
+  $('#gGoT').disabled=true;
+  try{await S.db.doc('profiles/'+S.uid).set(data);S.profile=data;ss.set('bk_in','t');hideGate();await bootTeacher();toast('Қош келдіңіз, '+name.split(' ')[1]+'! 🧭')}
+  catch(e){$('#gGoT').disabled=false;err('Кіру сәтсіз. Сайт сізбен жазу құқығымен бөлісілгенін орынбасардан сұраңыз.')}
+ };
+ $('#gName').onkeydown=$('#gSubj').onkeydown=e=>{if(e.key==='Enter')$('#gGoT').click()};
+ if($('#gGoA')){$('#gGoA').onclick=async()=>{const v=$('#gPass').value;if(!v)return err('Парольді енгізіңіз.');
+   const h=await sha(S.passCfg.salt+v);if(h!==S.passCfg.hash){err('Пароль қате.');$('#gPass').value='';return}
+   ss.set('bk_in','a:'+S.passCfg.hash.slice(0,16));hideGate();bootOwner()};
+  $('#gPass').onkeydown=e=>{if(e.key==='Enter')$('#gGoA').click()};}
+ if($('#gSet')){$('#gSet').onclick=async()=>{const a=$('#gNew1').value,b=$('#gNew2').value;
+   if(a.length<6)return err('Пароль кемінде 6 таңба болсын.');if(a!==b)return err('Парольдер сәйкес емес.');
+   const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+   const hash=await sha(salt+a);
+   try{await S.db.doc('config/admin').set({salt,hash,at:Date.now()});S.passCfg={salt,hash};S.hasPass=true;ss.set('bk_in','a:'+hash.slice(0,16));hideGate();bootOwner();toast('Пароль сақталды 🔐')}catch(e){err('Пароль сақталмады.')}};}
+ $('#gSkip').onclick=()=>{hideGate();updateWho();renderNav()};
+ setTimeout(()=>{const f=g.querySelector('.pane:not([hidden]) input');f&&f.focus()},60);
+}
+function hideGate(){$('#gate').classList.remove('show');document.body.classList.remove('gated')}
+function logout(){ss.del('bk_in');location.hash='home';location.reload()}
+
+
+/* ---------- local (offline file) backend ---------- */
+const LocalDB=(()=>{const map=new Map();let idb=null;const L=[];
+ const parent=p=>p.split('/').slice(0,-1).join('/');
+ const clone=d=>JSON.parse(JSON.stringify(d));
+ const meta={fromCache:false,hasPendingWrites:false};
+ function snapDoc(p){const d=map.get(p);return {id:p.split('/').pop(),exists:d!==undefined,data:()=>d===undefined?undefined:clone(d),metadata:meta}}
+ function runQuery(q){let docs=[...map.keys()].filter(k=>parent(k)===q.path).map(snapDoc);
+  if(q.ob){const [f,dir]=q.ob;docs.sort((a,b)=>{const x=a.data()[f],y=b.data()[f];return ((x>y)-(x<y))*(dir==='desc'?-1:1)})}else docs.sort((a,b)=>a.id<b.id?-1:1);
+  if(q.lim)docs=docs.slice(0,q.lim);return {docs,size:docs.length,empty:!docs.length,docChanges:()=>[],metadata:meta}}
+ function notify(p){for(const l of L.slice()){if(l.doc?l.path===p:l.path===parent(p))setTimeout(l.fire,0)}}
+ function persist(p){if(!idb)return;try{const st=idb.transaction('kv','readwrite').objectStore('kv');const d=map.get(p);d===undefined?st.delete(p):st.put(d,p)}catch(e){}}
+ let bc=null;try{bc=new BroadcastChannel('bakylau-kompasy')}catch(e){}
+ if(bc)bc.onmessage=e=>{const {p,d}=e.data;if(d===null)map.delete(p);else map.set(p,d);notify(p)};
+ function write(p,d){if(d===undefined)map.delete(p);else map.set(p,clone(d));persist(p);notify(p);try{bc&&bc.postMessage({p,d:d===undefined?null:clone(d)})}catch(e){}}
+ const nid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ function sub(l){L.push(l);setTimeout(l.fire,0);return ()=>{const i=L.indexOf(l);if(i>=0)L.splice(i,1)}}
+ function docRef(p){return {id:p.split('/').pop(),path:p,get:async()=>snapDoc(p),set:async d=>write(p,d),
+  update:async d=>{if(!map.has(p))throw {code:'invalid_argument'};write(p,{...map.get(p),...d})},delete:async()=>write(p,undefined),
+  onSnapshot:next=>sub({doc:true,path:p,fire:()=>next(snapDoc(p))}),collection:c=>colRef(p+'/'+c)}}
+ function query(q){return {orderBy:(f,dir)=>query({...q,ob:[f,dir||'asc']}),limit:n=>query({...q,lim:n}),where:()=>query(q),get:async()=>runQuery(q),
+  onSnapshot:next=>sub({doc:false,path:q.path,fire:()=>next(runQuery(q))})}}
+ function colRef(p){return {...query({path:p}),path:p,doc:id=>docRef(p+'/'+(id||nid())),add:async d=>{const r=docRef(p+'/'+nid());await r.set(d);return r}}}
+ async function open(){
+  try{idb=await new Promise((res,rej)=>{const r=indexedDB.open('bakylau-kompasy',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+   await new Promise(res=>{const rq=idb.transaction('kv').objectStore('kv').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){map.set(c.key,c.value);c.continue()}else res()};rq.onerror=()=>res()})}catch(e){idb=null}
+  return {doc:docRef,collection:colRef,persistent:!!idb}}
+ return {open}})();
+async function seedLocal(){
+ const m=await S.db.doc('meta/seed').get();if(m.exists)return;
+ let seed;try{const el=document.getElementById('seed');seed=el?JSON.parse(el.textContent):await (await fetch('seed.json')).json()}catch(e){return}
+ for(const k in seed.blobs)await putBlob(k,seed.blobs[k],0);
+ for(const it of seed.items)await S.db.doc(`sections/${it.sec}/items/${it.id}`).set(it.data);
+ await S.db.doc('meta/seed').set({at:Date.now()});return true;
+}
+async function localBoot(){
+ S.local=true;S.db=await LocalDB.open();S.ownerAcct=true;S.dl=null;
+ const off=$('#offline');off.innerHTML='';off.style.display='none';
+ await seedLocal();
+ SECTIONS.filter(s=>s.docs).forEach(s=>{S.db.collection(`sections/${s.id}/items`).orderBy('at').onSnapshot(sn=>{S.items[s.id]=sn.docs.map(d=>({id:d.id,...d.data()}));if(curId()===s.id)renderDocs(s.id)})});
+ const c=await S.db.doc('config/admin').get();S.hasPass=c.exists;S.passCfg=c.exists?c.data():null;
+ const tok=ss.get('bk_in');
+ if(S.hasPass&&tok==='a:'+S.passCfg.hash.slice(0,16))return bootOwner();
+ const u=ss.get('bk_uid');
+ if(tok==='t'&&u){S.uid=u;const pr=await S.db.doc('profiles/'+u).get();if(pr.exists){S.profile=pr.data();return bootTeacher()}}
+ showGate();
+}
+
+/* ---------- boot ---------- */
+let booted={o:false,t:false};
+renderNav();render();
+async function bootOwner(){
+  if(booted.o)return;booted.o=true;
+  S.owner=true;document.body.classList.add('is-owner');
+  S.assets=S.local?null:await window.claude.use('assets');
+  updateWho();
+  const db=S.db;
+  db.collection('profiles').onSnapshot(sn=>{S.profiles={};sn.docs.forEach(d=>S.profiles[d.id]=d.data());if(curId()==='admin')renderAdmin()},()=>{});
+  db.collection('activity').onSnapshot(sn=>{S.acts={};sn.docs.forEach(d=>S.acts[d.id]=d.data());if(curId()==='admin')renderAdmin()},()=>{});
+  db.collection('threads').onSnapshot(sn=>{S.threads={};sn.docs.forEach(d=>S.threads[d.id]=d.data());renderNav();updateWho();if(curId()==='admin'){drawThreads();if($('#adStats'))renderAdmin();if(S.cur)openThreadRefresh()}},()=>{});
+  renderNav();
+  if(location.hash!=='#admin'){location.hash='admin'}else render();
+  clearTimeout(window.__mg);window.__mg=setTimeout(migrateAssets,3000);
+  if(!S.local)seedLocal().then(r=>r&&toast('Құжаттар дайын ✅')).catch(()=>{});
+}
+async function bootTeacher(){
+  if(booted.t)return;booted.t=true;
+  const db=S.db;
+  const ac=await db.doc('activity/'+S.uid).get().catch(()=>null);
+  S.act=(ac&&ac.exists)?JSON.parse(JSON.stringify(ac.data())):{visits:{},downloads:[],events:[],dlCount:0};
+  S.act.visits=S.act.visits||{};S.act.downloads=S.act.downloads||[];S.act.events=S.act.events||[];
+  S.act.sessions=(S.act.sessions||0)+1;S.act.events.unshift({t:Date.now(),type:'login',sec:'home'});
+  updateWho();logVisit(curId());
+  db.doc('threads/'+S.uid).onSnapshot(sn=>{S.myThread=sn.exists?sn.data():null;renderNav();updateWho();if(curId()==='ask')markSeenTeacher()},()=>{});
+  db.collection(`threads/${S.uid}/m`).orderBy('at').limit(500).onSnapshot(sn=>{S.myMsgs=sn.docs.map(d=>d.data());if(curId()==='ask')drawMsgs(S.myMsgs,'t')},()=>{});
+  render();
+}
+(async()=>{
+  if(!window.claude||!window.claude.use){return localBoot()}
+  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!db){$('#offline').style.display='block';return}
+  S.db=db;S.user=user;
+  try{S.uid=user?await user.id():null}catch(e){}
+  try{S.ownerAcct=user?!!(await Promise.resolve(user.isOwner())):false}catch(e){}
+  S.dl=await window.claude.use('downloads');
+  const loadT=setTimeout(()=>toast('Деректер әлі жүктелмеді, байланысты тексеріңіз'),10000);
+  SECTIONS.filter(s=>s.docs).forEach(s=>{
+    db.collection(`sections/${s.id}/items`).orderBy('at').onSnapshot(sn=>{clearTimeout(loadT);S.items[s.id]=sn.docs.map(d=>({id:d.id,...d.data()}));if(curId()===s.id)renderDocs(s.id);if(S.owner&&!sn.metadata.fromCache){clearTimeout(window.__mg);window.__mg=setTimeout(migrateAssets,3000)}},()=>{S.items[s.id]=[];if(curId()===s.id)renderDocs(s.id)});
+  });
+  if(S.ownerAcct){
+    const c=await db.doc('config/admin').get().catch(()=>null);
+    S.hasPass=!!(c&&c.exists);S.passCfg=S.hasPass?c.data():null;
+    const tok=ss.get('bk_in');
+    if(S.hasPass&&tok==='a:'+S.passCfg.hash.slice(0,16))return bootOwner();
+  }else if(S.uid){
+    const pr=await db.doc('profiles/'+S.uid).get().catch(()=>null);
+    if(pr&&pr.exists)S.profile=pr.data();
+    if(S.profile&&ss.get('bk_in')==='t')return bootTeacher();
+  }
+  if(!S.uid){$('#offline').style.display='block';return}
+  showGate();
+})();
+function openThreadRefresh(){const th=S.threads[S.cur];if(th&&th.lastFrom==='t'&&th.lastAt>(th.adminSeen||0)&&curId()==='admin')S.db.doc('threads/'+S.cur).update({adminSeen:Date.now()}).catch(()=>{})}
+</script>
+</body>
+</html>
