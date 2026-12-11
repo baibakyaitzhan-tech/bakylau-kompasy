@@ -2,7 +2,7 @@
  * «Бақылау компасы» — ортақ база (Google Sheets + Apps Script)
  *
  * Орнату:
- * 1) Төмендегі ADMIN_PASSWORD мәнін өз пароліңізге ауыстырыңыз (орынбасар панелінің паролі).
+ * 1) Орынбасар паролін сайттың «Орынбасар» қойындысынан бірінші кіргенде қоясыз.
  * 2) Deploy → New deployment → түрі: Web app
  *    Execute as: Me   ·   Who has access: Anyone
  * 3) Шыққан /exec сілтемесін сайтқа қосу үшін жіберіңіз.
@@ -12,8 +12,10 @@
  *   «Хаттар»   — ұстаздар мен орынбасардың барлық хаттары
  *   _data, _keys — сайттың қызметтік деректері (өзгертпеңіз)
  */
-const ADMIN_PASSWORD = 'ОСЫНДА-ПАРОЛЬ-ЖАЗЫҢЫЗ';
-const FOLDER = 'Бақылау компасы — жүктелген құжаттар';
+/* Орынбасар паролі кодта жазылмайды: сайтқа бірінші кіргенде қойылады, мұнда тек хэші сақталады. */
+/* Деректер сақталатын Google кесте («Бақылау компасы — база»). Бос болса, скрипт тіркелген кесте қолданылады. */
+const SHEET_ID = '15PtcroYyhB5X2IlhWW09GOdg6gnlJQm-CSEEDTfd3i4';
+const FOLDER ='Бақылау компасы — жүктелген құжаттар';
 
 function doGet() {
   return out({ ok: true, msg: 'Бақылау компасы базасы жұмыс істеп тұр' });
@@ -24,8 +26,19 @@ function doPost(e) {
   try { q = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: 'bad_json' }); }
   const lock = LockService.getScriptLock();
   try {
-    const admin = !!q.pass && q.pass === ADMIN_PASSWORD;
+    const props = PropertiesService.getScriptProperties();
+    const adminHash = props.getProperty('ADMIN_HASH');
+    const admin = !!q.pass && !!adminHash && hex(String(q.pass)) === adminHash;
+    if (q.op === 'status') return out({ ok: true, hasPass: !!adminHash });
     if (q.op === 'auth') return out({ ok: admin, error: admin ? '' : 'wrong_password' });
+    if (q.op === 'setpass') {
+      lock.waitLock(20000);
+      const cur = props.getProperty('ADMIN_HASH');
+      if (cur && !(q.pass && hex(String(q.pass)) === cur)) return out({ ok: false, error: 'wrong_password' });
+      if (String(q.newpass || '').length < 6) return out({ ok: false, error: 'short_password' });
+      props.setProperty('ADMIN_HASH', hex(String(q.newpass)));
+      return out({ ok: true });
+    }
     const write = ['set', 'update', 'delete', 'upload'].indexOf(q.op) >= 0;
     if (write) lock.waitLock(20000);
     const me = { admin: admin, uid: null };
@@ -72,7 +85,7 @@ function can(path, me, mode) {
 
 /* ---------- сақтау ---------- */
 function sh(name, head) {
-  const ss = SpreadsheetApp.getActive();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive();
   let s = ss.getSheetByName(name);
   if (!s) { s = ss.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); }
   return s;

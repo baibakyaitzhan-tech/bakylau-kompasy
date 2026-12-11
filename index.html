@@ -772,8 +772,11 @@ $('#whoBtn').onclick=()=>{if(!S.db||(!S.uid&&!S.owner)){openLogin();return}
  $('#wOut').onclick=logout;
  if($('#wPf'))$('#wPf').onclick=()=>profileModal(false);
  if($('#wChg'))$('#wChg').onclick=changePass;};
-function changePass(){if(S.remote){modal(`<h3>🔑 Парольді өзгерту</h3><p>Пароль Google кестедегі Apps Script кодында тұр: <b>Кеңейтімдер → Apps Script</b>, <code>ADMIN_PASSWORD</code> мәнін өзгертіп, <b>Deploy → Manage deployments → Edit → New version</b> басыңыз.</p><div style="text-align:right"><button class="btn" onclick="closeModal()">Жабу</button></div>`);return}modal(`<h3>🔑 Парольді өзгерту</h3><div class="field"><label for="cpOld">Қазіргі пароль</label><input id="cpOld" type="password"></div><div class="field"><label for="cpN1">Жаңа пароль</label><input id="cpN1" type="password"></div><div class="field"><label for="cpN2">Қайталаңыз</label><input id="cpN2" type="password"></div><p class="gate-err" id="cpErr"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Болдырмау</button><button class="btn gold" id="cpGo">Сақтау</button></div>`);
- $('#cpGo').onclick=async()=>{const e=m=>$('#cpErr').textContent=m;if(await sha(S.passCfg.salt+$('#cpOld').value)!==S.passCfg.hash)return e('Қазіргі пароль қате.');const a=$('#cpN1').value;if(a.length<6)return e('Кемінде 6 таңба.');if(a!==$('#cpN2').value)return e('Парольдер сәйкес емес.');const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');const hash=await sha(salt+a);try{await S.db.doc('config/admin').set({salt,hash,at:Date.now()});S.passCfg={salt,hash};ss.set('bk_in','a:'+hash.slice(0,16));closeModal();toast('Пароль өзгертілді 🔐')}catch(x){e('Сақталмады.')}};}
+function changePass(){modal(`<h3>🔑 Парольді өзгерту</h3><div class="field"><label for="cpOld">Қазіргі пароль</label><input id="cpOld" type="password"></div><div class="field"><label for="cpN1">Жаңа пароль</label><input id="cpN1" type="password"></div><div class="field"><label for="cpN2">Қайталаңыз</label><input id="cpN2" type="password"></div><p class="gate-err" id="cpErr"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Болдырмау</button><button class="btn gold" id="cpGo">Сақтау</button></div>`);
+ $('#cpGo').onclick=async()=>{const e=m=>$('#cpErr').textContent=m;
+  if(S.remote){const o=$('#cpOld').value,a=$('#cpN1').value;if(a.length<6)return e('Кемінде 6 таңба.');if(a!==$('#cpN2').value)return e('Парольдер сәйкес емес.');
+   try{await RemoteDB.call({op:'setpass',pass:o,newpass:a})}catch(x){return e(x&&x.code==='wrong_password'?'Қазіргі пароль қате.':'Сақталмады.')}
+   AUTH.pass=a;ss.set('bk_pw',a);closeModal();toast('Пароль өзгертілді 🔐');return}if(await sha(S.passCfg.salt+$('#cpOld').value)!==S.passCfg.hash)return e('Қазіргі пароль қате.');const a=$('#cpN1').value;if(a.length<6)return e('Кемінде 6 таңба.');if(a!==$('#cpN2').value)return e('Парольдер сәйкес емес.');const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');const hash=await sha(salt+a);try{await S.db.doc('config/admin').set({salt,hash,at:Date.now()});S.passCfg={salt,hash};ss.set('bk_in','a:'+hash.slice(0,16));closeModal();toast('Пароль өзгертілді 🔐')}catch(x){e('Сақталмады.')}};}
 
 function renderNavAuthOnly(){if(typeof booted!=='undefined'&&$('#side .nav-auth')){const inn=S.owner||(S.profile&&booted.t);const has=$('#side [data-auth=out]');if(!!has!==!!inn)renderNav()}}
 function openLogin(){if(!S.db){toast('Кіру үшін сайтты қайта ашыңыз');return}showGate()}
@@ -945,6 +948,8 @@ function showGate(){
   $('#gPass').onkeydown=e=>{if(e.key==='Enter')$('#gGoA').click()};}
  if($('#gSet')){$('#gSet').onclick=async()=>{const a=$('#gNew1').value,b=$('#gNew2').value;
    if(a.length<6)return err('Пароль кемінде 6 таңба болсын.');if(a!==b)return err('Парольдер сәйкес емес.');
+   if(S.remote){try{await RemoteDB.call({op:'setpass',newpass:a})}catch(e){return err(e&&e.code==='wrong_password'?'Пароль бұрын қойылған. «Орынбасар» қойындысын қайта ашыңыз.':'Пароль сақталмады.')}
+    AUTH.pass=a;S.hasPass=true;ss.set('bk_pw',a);hideGate();bootOwner();toast('Пароль сақталды 🔐');return}
    const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
    const hash=await sha(salt+a);
    try{await S.db.doc('config/admin').set({salt,hash,at:Date.now()});S.passCfg={salt,hash};S.hasPass=true;ss.set('bk_in','a:'+hash.slice(0,16));hideGate();bootOwner();toast('Пароль сақталды 🔐')}catch(e){err('Пароль сақталмады.')}};}
@@ -1041,6 +1046,7 @@ const RemoteDB=(()=>{
 })();
 async function remoteBoot(){
  S.remote=true;S.local=true;S.ownerAcct=true;S.hasPass=true;S.dl=null;S.db=RemoteDB;
+ try{S.hasPass=!!(await RemoteDB.call({op:'status'})).hasPass}catch(e){}
  try{S.seed=await (await fetch('seed.json')).json()}catch(e){S.seed={items:[],blobs:{}}}
  let hidden=[];const remote={};
  const merge=sec=>{S.items[sec]=[...S.seed.items.filter(it=>it.sec===sec&&!hidden.includes(it.id)).map(it=>({id:it.id,...it.data})),...(remote[sec]||[])];if(curId()===sec)renderDocs(sec)};
