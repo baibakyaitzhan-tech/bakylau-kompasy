@@ -679,6 +679,9 @@ function pickUpload(sec){
     const btn=$('#upGo');btn.disabled=true;btn.textContent='Жүктелуде…';
     try{
       const b64=await toB64(f);
+      if(S.remote){const r=await RemoteDB.call({op:'upload',name:f.name,mime:f.type,b64});
+        await S.db.doc(`sections/${sec}/items/d${Date.now().toString(36)}`).set({kind:'link',title:($('#upTitle').value||f.name).slice(0,160),url:r.url,filename:f.name.slice(0,160),size:f.size,at:Date.now()});
+        closeModal();toast('Құжат Google Drive-қа жүктелді ✅');return}
       const bid='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
       await putBlob(bid,b64,f.size,p=>{btn.textContent='Жүктелуде… '+p+'%'});
       const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -690,7 +693,7 @@ function pickUpload(sec){
 
 const CH=200000;
 async function putBlob(bid,b64,size,prog){const n=Math.ceil(b64.length/CH);for(let i=0;i<n;i++){await S.db.doc(`blobs/${bid}/c/${String(i).padStart(4,'0')}`).set({d:b64.slice(i*CH,(i+1)*CH)});prog&&prog(Math.round((i+1)/n*100))}await S.db.doc('blobs/'+bid).set({n,size,at:Date.now()})}
-async function getBlob(bid){const m=await S.db.doc('blobs/'+bid).get();if(!m.exists)throw {code:'missing'};const n=m.data().n;let out='';for(let i=0;i<n;i++){const c=await S.db.doc(`blobs/${bid}/c/${String(i).padStart(4,'0')}`).get();if(!c.exists)throw {code:'missing'};out+=c.data().d}return out}
+async function getBlob(bid){if(S.seed&&S.seed.blobs&&S.seed.blobs[bid])return S.seed.blobs[bid];const m=await S.db.doc('blobs/'+bid).get();if(!m.exists)throw {code:'missing'};const n=m.data().n;let out='';for(let i=0;i<n;i++){const c=await S.db.doc(`blobs/${bid}/c/${String(i).padStart(4,'0')}`).get();if(!c.exists)throw {code:'missing'};out+=c.data().d}return out}
 async function delBlob(bid){const m=await S.db.doc('blobs/'+bid).get();if(m.exists){const n=m.data().n;for(let i=0;i<n;i++)await S.db.doc(`blobs/${bid}/c/${String(i).padStart(4,'0')}`).delete()}await S.db.doc('blobs/'+bid).delete()}
 let migrating=false;
 async function migrateAssets(){if(!S.owner||migrating)return;migrating=true;const done={};
@@ -709,6 +712,7 @@ function addLink(sec){
 async function delItem(sec,id){
   const row=(S.items[sec]||[]).find(r=>r.id===id);if(!row)return;
   if(!await confirmBox(`«${row.title}» бөлімнен өшірілсін бе?`))return;
+  if(S.remote&&/^seed/.test(id)){try{const h=await S.db.doc('meta/hidden').get();const ids=h.exists?(h.data().ids||[]):[];await S.db.doc('meta/hidden').set({ids:[...ids,id]});toast('Өшірілді')}catch(err){toast('Өшірілмеді')}return}
   try{
     await S.db.doc(`sections/${sec}/items/${id}`).delete();
     const key=row.blobId||row.assetId;const still=allRows().some(r=>r.id!==id&&((r.blobId||r.assetId)===key));
@@ -763,12 +767,12 @@ function updateWho(){
   else if(S.profile){$('#whoAv').textContent=initials(S.profile.name);$('#whoName').textContent=S.profile.name+' · '+S.profile.subject}
   const u=S.owner?unreadAdmin():(unreadMine()?1:0);$('#whoBadge').innerHTML=u?`<span class="badge">${u}</span>`:'';
 }
-$('#whoBtn').onclick=()=>{if(!S.db||!S.uid){toast('Кіру үшін сайтты claude.ai-да ашыңыз');return}
+$('#whoBtn').onclick=()=>{if(!S.db||(!S.uid&&!S.owner)){openLogin();return}
  modal(`<h3>${S.owner?'👑 Орынбасар':'👩‍🏫 '+esc(S.profile?S.profile.name:'Ұстаз')}</h3><p style="color:var(--muted)">${S.owner?'Панель пароль арқылы ашылды.':esc(S.profile?S.profile.subject:'')}</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${S.owner?'<button class="btn ghost" id="wChg">🔑 Парольді өзгерту</button>':'<button class="btn ghost" id="wPf">✏️ Профильді өзгерту</button>'}<button class="btn danger" id="wOut">🚪 Шығу</button><button class="btn" onclick="closeModal()">Жабу</button></div>`);
  $('#wOut').onclick=logout;
  if($('#wPf'))$('#wPf').onclick=()=>profileModal(false);
  if($('#wChg'))$('#wChg').onclick=changePass;};
-function changePass(){modal(`<h3>🔑 Парольді өзгерту</h3><div class="field"><label for="cpOld">Қазіргі пароль</label><input id="cpOld" type="password"></div><div class="field"><label for="cpN1">Жаңа пароль</label><input id="cpN1" type="password"></div><div class="field"><label for="cpN2">Қайталаңыз</label><input id="cpN2" type="password"></div><p class="gate-err" id="cpErr"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Болдырмау</button><button class="btn gold" id="cpGo">Сақтау</button></div>`);
+function changePass(){if(S.remote){modal(`<h3>🔑 Парольді өзгерту</h3><p>Пароль Google кестедегі Apps Script кодында тұр: <b>Кеңейтімдер → Apps Script</b>, <code>ADMIN_PASSWORD</code> мәнін өзгертіп, <b>Deploy → Manage deployments → Edit → New version</b> басыңыз.</p><div style="text-align:right"><button class="btn" onclick="closeModal()">Жабу</button></div>`);return}modal(`<h3>🔑 Парольді өзгерту</h3><div class="field"><label for="cpOld">Қазіргі пароль</label><input id="cpOld" type="password"></div><div class="field"><label for="cpN1">Жаңа пароль</label><input id="cpN1" type="password"></div><div class="field"><label for="cpN2">Қайталаңыз</label><input id="cpN2" type="password"></div><p class="gate-err" id="cpErr"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Болдырмау</button><button class="btn gold" id="cpGo">Сақтау</button></div>`);
  $('#cpGo').onclick=async()=>{const e=m=>$('#cpErr').textContent=m;if(await sha(S.passCfg.salt+$('#cpOld').value)!==S.passCfg.hash)return e('Қазіргі пароль қате.');const a=$('#cpN1').value;if(a.length<6)return e('Кемінде 6 таңба.');if(a!==$('#cpN2').value)return e('Парольдер сәйкес емес.');const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');const hash=await sha(salt+a);try{await S.db.doc('config/admin').set({salt,hash,at:Date.now()});S.passCfg={salt,hash};ss.set('bk_in','a:'+hash.slice(0,16));closeModal();toast('Пароль өзгертілді 🔐')}catch(x){e('Сақталмады.')}};}
 
 function renderNavAuthOnly(){if(typeof booted!=='undefined'&&$('#side .nav-auth')){const inn=S.owner||(S.profile&&booted.t);const has=$('#side [data-auth=out]');if(!!has!==!!inn)renderNav()}}
@@ -921,15 +925,21 @@ function showGate(){
   const name=$('#gName').value.trim().replace(/\s+/g,' '),subject=$('#gSubj').value.trim();
   if(name.split(' ').length<2||name.length<5)return err('Аты-жөніңізді толық жазыңыз (тегі мен аты).');
   if(subject.length<2)return err('Пәніңізді жазыңыз.');
-  if(S.local){S.uid='t'+(await sha(name.toLowerCase())).slice(0,20);ss.set('bk_uid',S.uid);const ex=await S.db.doc('profiles/'+S.uid).get();S.profile=ex.exists?ex.data():null}
+  if(S.remote){const ls=lsGet();let u=ls.uid,k=ls.key;
+   if(!u||!k||(S.profile&&S.profile.name&&S.profile.name.toLowerCase()!==name.toLowerCase())){u='t'+rnd(10);k=rnd(16);S.profile=null;lsSet({uid:u,key:k})}
+   AUTH.uid=u;AUTH.key=k;S.uid=u;
+   if(!S.profile){try{const ex=await S.db.doc('profiles/'+u).get();S.profile=ex.exists?ex.data():null}catch(e){}}}
+  else if(S.local){S.uid='t'+(await sha(name.toLowerCase())).slice(0,20);ss.set('bk_uid',S.uid);const ex=await S.db.doc('profiles/'+S.uid).get();S.profile=ex.exists?ex.data():null}
   const p=S.profile||{};
   const data={name:name.slice(0,120),subject:subject.slice(0,80),difficulty:$('#gDiff').value.trim().slice(0,1500),diffTags:[...document.querySelectorAll('#gTags .chip.on')].map(c=>c.textContent),createdAt:p.createdAt||Date.now(),updatedAt:Date.now(),lastLogin:Date.now()};
   $('#gGoT').disabled=true;
-  try{await S.db.doc('profiles/'+S.uid).set(data);S.profile=data;ss.set('bk_in','t');hideGate();await bootTeacher();toast('Қош келдіңіз, '+name.split(' ')[1]+'! 🧭')}
+  try{await S.db.doc('profiles/'+S.uid).set(data);S.profile=data;ss.set('bk_in','t');if(S.remote)lsSet({auto:'1'});hideGate();await bootTeacher();toast('Қош келдіңіз, '+name.split(' ')[1]+'! 🧭')}
   catch(e){$('#gGoT').disabled=false;err('Кіру сәтсіз. Сайт сізбен жазу құқығымен бөлісілгенін орынбасардан сұраңыз.')}
  };
  $('#gName').onkeydown=$('#gSubj').onkeydown=e=>{if(e.key==='Enter')$('#gGoT').click()};
  if($('#gGoA')){$('#gGoA').onclick=async()=>{const v=$('#gPass').value;if(!v)return err('Парольді енгізіңіз.');
+   if(S.remote){$('#gGoA').disabled=true;AUTH.pass=v;try{await RemoteDB.call({op:'auth'})}catch(e){delete AUTH.pass;$('#gGoA').disabled=false;err(e&&e.code==='wrong_password'?'Пароль қате.':'Базаға қосылу мүмкін болмады.');$('#gPass').value='';return}
+    ss.set('bk_pw',v);hideGate();bootOwner();return}
    const h=await sha(S.passCfg.salt+v);if(h!==S.passCfg.hash){err('Пароль қате.');$('#gPass').value='';return}
    ss.set('bk_in','a:'+S.passCfg.hash.slice(0,16));hideGate();bootOwner()};
   $('#gPass').onkeydown=e=>{if(e.key==='Enter')$('#gGoA').click()};}
@@ -942,7 +952,7 @@ function showGate(){
  setTimeout(()=>{const f=g.querySelector('.pane:not([hidden]) input');f&&f.focus()},60);
 }
 function hideGate(){$('#gate').classList.remove('show');document.body.classList.remove('gated')}
-function logout(){ss.del('bk_in');location.hash='home';location.reload()}
+function logout(){ss.del('bk_in');ss.del('bk_pw');lsSet({auto:''});location.hash='home';location.reload()}
 
 
 /* ---------- local (offline file) backend ---------- */
@@ -992,6 +1002,58 @@ async function localBoot(){
  showGate();
 }
 
+/* ---------- Google Sheets ортақ базасы (GitHub нұсқасы) ---------- */
+/* Apps Script веб-қолданбасының /exec сілтемесі. Бос болса, сайт тек осы браузерде сақтайды. */
+const API_URL='';
+const AUTH={};
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function lsGet(){try{return JSON.parse(localStorage.getItem('bk_remote')||'{}')}catch(e){return {}}}
+function lsSet(o){try{localStorage.setItem('bk_remote',JSON.stringify({...lsGet(),...o}))}catch(e){}}
+const RemoteDB=(()=>{
+ const subs=[];let timer=null,soon=null,busy=false;
+ async function call(body){const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,...AUTH})});const j=await r.json();if(!j.ok)throw {code:j.error||'error'};return j}
+ const clone=d=>d==null?d:JSON.parse(JSON.stringify(d));
+ const meta={fromCache:false,hasPendingWrites:false};
+ const dsnap=(p,r)=>({id:p.split('/').pop(),exists:!!(r&&r.exists),data:()=>r&&r.exists?clone(r.data):undefined,metadata:meta});
+ function qsnap(q,list){let docs=list.map(x=>dsnap(q.path+'/'+x.id,{exists:true,data:x.data}));
+  if(q.ob){const [f,dir]=q.ob;docs.sort((a,b)=>{const x=a.data()[f],y=b.data()[f];return ((x>y)-(x<y))*(dir==='desc'?-1:1)})}
+  if(q.lim)docs=docs.slice(0,q.lim);return {docs,size:docs.length,empty:!docs.length,docChanges:()=>[],metadata:meta}}
+ async function poll(){clearTimeout(timer);if(busy){kick();return}const live=subs.slice();
+  if(live.length){busy=true;try{const j=await call({op:'multi',q:live.map(s=>({path:s.q.path,col:!s.doc}))});
+   live.forEach((s,i)=>{const r=j.res[i];const key=JSON.stringify(r);if(key===s.last)return;s.last=key;try{s.doc?s.next(dsnap(s.q.path,r)):s.next(qsnap(s.q,r.docs||[]))}catch(e){}})}
+   catch(e){live.forEach(s=>{if(!s.last&&s.err){s.last='err';s.err(e)}})}busy=false}
+  timer=setTimeout(poll,document.hidden?60000:15000)}
+ function kick(){clearTimeout(soon);soon=setTimeout(poll,300)}
+ window.addEventListener('focus',kick);
+ function sub(s){subs.push(s);kick();return ()=>{const i=subs.indexOf(s);if(i>=0)subs.splice(i,1)}}
+ const nid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ function docRef(p){return {id:p.split('/').pop(),path:p,
+  get:async()=>dsnap(p,(await call({op:'get',path:p})).res),
+  set:async d=>{await call({op:'set',path:p,data:d});kick()},
+  update:async d=>{await call({op:'update',path:p,data:d});kick()},
+  delete:async()=>{await call({op:'delete',path:p});kick()},
+  onSnapshot:(next,err)=>sub({doc:true,q:{path:p},next,err}),collection:c=>colRef(p+'/'+c)}}
+ function query(q){return {orderBy:(f,dir)=>query({...q,ob:[f,dir||'asc']}),limit:n=>query({...q,lim:n}),where:()=>query(q),
+  get:async()=>qsnap(q,(await call({op:'list',path:q.path})).res.docs||[]),
+  onSnapshot:(next,err)=>sub({doc:false,q,next,err})}}
+ function colRef(p){return {...query({path:p}),path:p,doc:id=>docRef(p+'/'+(id||nid())),add:async d=>{const r=docRef(p+'/'+nid());await r.set(d);return r}}}
+ return {doc:docRef,collection:colRef,call,kick};
+})();
+async function remoteBoot(){
+ S.remote=true;S.local=true;S.ownerAcct=true;S.hasPass=true;S.dl=null;S.db=RemoteDB;
+ try{S.seed=await (await fetch('seed.json')).json()}catch(e){S.seed={items:[],blobs:{}}}
+ let hidden=[];const remote={};
+ const merge=sec=>{S.items[sec]=[...S.seed.items.filter(it=>it.sec===sec&&!hidden.includes(it.id)).map(it=>({id:it.id,...it.data})),...(remote[sec]||[])];if(curId()===sec)renderDocs(sec)};
+ SECTIONS.filter(s=>s.docs).forEach(s=>{merge(s.id);RemoteDB.collection(`sections/${s.id}/items`).orderBy('at').onSnapshot(sn=>{remote[s.id]=sn.docs.map(d=>({id:d.id,...d.data()}));merge(s.id)},()=>{})});
+ RemoteDB.doc('meta/hidden').onSnapshot(sn=>{hidden=(sn.exists&&sn.data().ids)||[];SECTIONS.filter(s=>s.docs).forEach(s=>merge(s.id))},()=>{});
+ const pw=ss.get('bk_pw');
+ if(pw){AUTH.pass=pw;try{await RemoteDB.call({op:'auth'});return bootOwner()}catch(e){delete AUTH.pass;ss.del('bk_pw')}}
+ const ls=lsGet();
+ if(ls.uid&&ls.key){AUTH.uid=ls.uid;AUTH.key=ls.key;S.uid=ls.uid;
+  try{const pr=await S.db.doc('profiles/'+ls.uid).get();if(pr.exists){S.profile=pr.data();if(ls.auto==='1'){ss.set('bk_in','t');return bootTeacher()}}}catch(e){}}
+ showGate();
+}
+
 /* ---------- boot ---------- */
 let booted={o:false,t:false};
 renderNav();render();
@@ -1022,7 +1084,7 @@ async function bootTeacher(){
   render();
 }
 (async()=>{
-  if(!window.claude||!window.claude.use){return localBoot()}
+  if(!window.claude||!window.claude.use){return API_URL?remoteBoot():localBoot()}
   const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
   if(!db){$('#offline').style.display='block';return}
   S.db=db;S.user=user;
